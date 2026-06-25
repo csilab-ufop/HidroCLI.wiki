@@ -1,51 +1,58 @@
-# config module
+<a id="config"></a>
 
-### *class* config.HidroResource(value)
+# config
 
-Bases: `StrEnum`
+Provides general config to HidroDB application.
 
-#### BASIN *= 'Bacia'*
+<a id="config.setup_logger"></a>
 
-#### ENTITY *= 'Entidade'*
 
-#### RIVER *= 'Rio'*
+---
 
-#### STATE *= 'Estado'*
+#### setup\_logger
 
-#### SUB_BASIN *= 'SubBacia'*
+```python
+def setup_logger(log_level)
+```
 
-#### TOWNSHIP *= 'Municipio'*
+Setup logger object accross application.
 
-#### get_endpoint()
+<a id="config.setup_database"></a>
 
-#### get_model()
 
-### *class* config.JobConfig(value)
+---
 
-Bases: `StrEnum`
+#### setup\_database
 
-#### CROSS_SECTION *= 'PerfilTransversal'*
+```python
+def setup_database(user_id, password)
+```
 
-#### DISCHARGE_FLOW *= 'CurvaDescarga'*
+Setup Hidro and Client Database.
 
-#### DISCHARGE_SUMMARY *= 'ResumoDescarga'*
 
-#### FLOW_RATE *= 'Vazoes'*
+---
 
-#### GRANULOMETRY *= 'Granulometria'*
+<a id="config.HidroResource"></a>
 
-#### RAIN *= 'Chuvas'*
+## HidroResource Objects
 
-#### SEDIMENTS *= 'Sedimentos'*
+```python
+class HidroResource(StrEnum)
+```
 
-#### STAGE *= 'Cotas'*
+Enum to hold basic resources data that does not require Threads.
 
-#### STATION *= 'Estacao'*
 
-#### WATER_QUALITY *= 'QualAgua'*
+---
 
-#### get_endpoint()
+<a id="config.JobConfig"></a>
 
-#### get_hidro_model()
+## JobConfig Objects
 
-#### get_job_model()
+```python
+class JobConfig(StrEnum)
+```
+
+Enum to hold Hidro Jobs that will run with threads.
+
