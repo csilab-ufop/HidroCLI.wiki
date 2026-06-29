@@ -12,7 +12,7 @@ Provides general config to HidroDB application.
 #### setup\_logger
 
 ```python
-def setup_logger(log_level)
+def setup_logger()
 ```
 
 Setup logger object accross application.
@@ -25,34 +25,8 @@ Setup logger object accross application.
 #### setup\_database
 
 ```python
-def setup_database(user_id, password)
+def setup_database()
 ```
 
 Setup Hidro and Client Database.
-
-
----
-
-<a id="config.HidroResource"></a>
-
-## HidroResource Objects
-
-```python
-class HidroResource(StrEnum)
-```
-
-Enum to hold basic resources data that does not require Threads.
-
-
----
-
-<a id="config.JobConfig"></a>
-
-## JobConfig Objects
-
-```python
-class JobConfig(StrEnum)
-```
-
-Enum to hold Hidro Jobs that will run with threads.
 

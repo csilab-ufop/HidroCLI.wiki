@@ -90,7 +90,7 @@ Insert a list of Jobs into Client Database.
 #### update\_jobs
 
 ```python
-def update_jobs(jobs: List[HidroJob], job_config: JobConfig) -> None
+def update_jobs(jobs: List[HidroJob], job_name: str) -> None
 ```
 
 Updates a list of Jobs.
@@ -181,7 +181,7 @@ Returns all Stations Jobs on Client Database
 #### get\_jobs\_yield
 
 ```python
-def get_jobs_yield(job_config, status)
+def get_jobs_yield(job_name, status)
 ```
 
 Returns all Series Jobs on Client Database, yield then in batches
@@ -194,7 +194,7 @@ Returns all Series Jobs on Client Database, yield then in batches
 #### count\_job
 
 ```python
-def count_job(job_config: JobConfig, status=None)
+def count_job(job_name: str, status=None)
 ```
 
 Counts jobs registered in Client Database.

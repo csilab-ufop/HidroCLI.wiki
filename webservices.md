@@ -4,19 +4,6 @@
 
 Provides request functionalities to ANA HidroWebservices API
 
-
----
-
-<a id="webservices.HidroEndpoint"></a>
-
-## HidroEndpoint Objects
-
-```python
-class HidroEndpoint(StrEnum)
-```
-
-Enum to hold endpoins.
-
 <a id="webservices.request_hidro_ws"></a>
 
 
@@ -46,30 +33,16 @@ def request_token(client_id: str,
 
 Request an token to ANA API and returns it.
 
-<a id="webservices.request_data"></a>
+<a id="webservices.request_job_data"></a>
 
 
 ---
 
-#### request\_data
+#### request\_job\_data
 
 ```python
-def request_data(token: str, endpoint: HidroEndpoint,
-                 params: dict) -> (bool, dict)
+def request_job_data(job_name: str, token: str, params: dict) -> (bool, dict)
 ```
 
 Request data to ANA API and returns it.
-
-<a id="webservices.get_file_path"></a>
-
-
----
-
-#### get\_file\_path
-
-```python
-def get_file_path(endpoint: HidroEndpoint, params: dict) -> str
-```
-
-Returns file path to save returned json.
 

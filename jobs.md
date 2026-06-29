@@ -7,6 +7,43 @@ Provides routines to request and sync data on database.
 
 ---
 
+<a id="jobs.JobConfig"></a>
+
+## JobConfig Objects
+
+```python
+class JobConfig()
+```
+
+
+---
+
+<a id="jobs.JobConfig.Base"></a>
+
+## Base Objects
+
+```python
+class Base(StrEnum)
+```
+
+Enum to hold basic resources data that does not require Threads.
+
+
+---
+
+<a id="jobs.JobConfig.Serial"></a>
+
+## Serial Objects
+
+```python
+class Serial(StrEnum)
+```
+
+Enum to hold Hidro Jobs that will run with threads.
+
+
+---
+
 <a id="jobs.JobStatus"></a>
 
 ## JobStatus Objects
@@ -135,22 +172,22 @@ Authenticate and return access token.
 
 Valid token for requesition
 
-<a id="jobs.check_resource"></a>
+<a id="jobs.check_base_job"></a>
 
 
 ---
 
-#### check\_resource
+#### check\_base\_job
 
 ```python
-def check_resource(resource: HidroResource) -> None
+def check_base_job(job: JobConfig.Base) -> None
 ```
 
-Checks each HidroResource and request/update them.
+Checks each HidroJob and request/update them.
 
 **Arguments**:
 
-- `resource`: Current Resource to check, insert and update.
+- `job`: Current Job to check, insert and update.
 
 **Returns**:
 
