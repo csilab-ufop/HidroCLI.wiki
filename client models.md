@@ -46,6 +46,19 @@ Abstract Database model with basic attributes for a concrete Job Model.
 
 ---
 
+<a id="models.client.BaseJobs"></a>
+
+## BaseJobs Objects
+
+```python
+class BaseJobs(HidroJob)
+```
+
+Database model for storing Base Jobs.
+
+
+---
+
 <a id="models.client.StationJobs"></a>
 
 ## StationJobs Objects

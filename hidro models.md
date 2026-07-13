@@ -4,19 +4,6 @@
 
 Provides models for Hidro Database.
 
-<a id="models.hidro.str_to_datetime"></a>
-
-
----
-
-#### str\_to\_datetime
-
-```python
-def str_to_datetime(date_str)
-```
-
-Converts string to datetime.
-
 
 ---
 
@@ -207,7 +194,7 @@ Database model for storing Water Quality data.
 ## WaterQualityStatus Objects
 
 ```python
-class WaterQualityStatus(HidroBase)
+class WaterQualityStatus(HidroBaseModel)
 ```
 
 Database model for storing Water Quality Status data.
@@ -233,7 +220,7 @@ Database model for storing Granulometry data.
 ## CrossSection Objects
 
 ```python
-class CrossSection(HidroBaseModel)
+class CrossSection(HidroBase)
 ```
 
 Database model for storing Cross Section data.
@@ -246,7 +233,7 @@ Database model for storing Cross Section data.
 ## VerticalCrossSection Objects
 
 ```python
-class VerticalCrossSection(HidroBase)
+class VerticalCrossSection(HidroBaseModel)
 ```
 
 Database model for storing Vertical Cross Section data.

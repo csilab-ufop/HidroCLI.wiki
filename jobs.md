@@ -15,6 +15,8 @@ Provides routines to request and sync data on database.
 class JobConfig()
 ```
 
+Hold basic config data for jobs.
+
 
 ---
 
@@ -31,12 +33,12 @@ Enum to hold basic resources data that does not require Threads.
 
 ---
 
-<a id="jobs.JobConfig.Serial"></a>
+<a id="jobs.JobConfig.Series"></a>
 
-## Serial Objects
+## Series Objects
 
 ```python
-class Serial(StrEnum)
+class Series(StrEnum)
 ```
 
 Enum to hold Hidro Jobs that will run with threads.
@@ -44,75 +46,15 @@ Enum to hold Hidro Jobs that will run with threads.
 
 ---
 
-<a id="jobs.JobStatus"></a>
+<a id="jobs.JobConfig.Status"></a>
 
-## JobStatus Objects
-
-```python
-class JobStatus(Enum)
-```
-
-Enum to control job status.
-
-<a id="jobs.JobStatus.PENDING"></a>
-
-
----
-
-#### PENDING
-
-Job is queued and waiting to be processed.
-
-<a id="jobs.JobStatus.FAILED"></a>
-
-
----
-
-#### FAILED
-
-Job request failed.
-
-<a id="jobs.JobStatus.INVALID"></a>
-
-
----
-
-#### INVALID
-
-Job request returned item had incorrect fields.
-
-<a id="jobs.JobStatus.CORRUPTED"></a>
-
-
----
-
-#### CORRUPTED
-
-Job with incorrect start date.
-
-<a id="jobs.JobStatus.COMPLETED"></a>
-
-
----
-
-#### COMPLETED
-
-Job successfully completed.
-
-<a id="jobs.JobStatus.get_label"></a>
-
-
----
-
-#### get\_label
+## Status Objects
 
 ```python
-def get_label() -> str
+class Status(Enum)
 ```
 
-**Returns**:
-
-a string label for each status.
+Enum to hold the result status of a job.
 
 
 ---
@@ -155,6 +97,20 @@ Start date which data will be requested
 
 End date which data will be requested
 
+
+---
+
+<a id="jobs.QueueData"></a>
+
+## QueueData Objects
+
+```python
+@dataclass
+class QueueData()
+```
+
+Data class to hold expected interface data by writer thread.
+
 <a id="jobs.get_token"></a>
 
 
@@ -180,7 +136,7 @@ Valid token for requesition
 #### check\_base\_job
 
 ```python
-def check_base_job(job: JobConfig.Base) -> None
+def check_base_job(job_config: JobConfig.Base) -> None
 ```
 
 Checks each HidroJob and request/update them.
@@ -192,20 +148,6 @@ Checks each HidroJob and request/update them.
 **Returns**:
 
 Nothing.
-
-<a id="jobs.check_stations_jobs"></a>
-
-
----
-
-#### check\_stations\_jobs
-
-```python
-def check_stations_jobs() -> None
-```
-
-Checks if there is Stations entries on database.
-Request all national stations by UF if there isnt.
 
 <a id="jobs.check_series_job"></a>
 
@@ -236,6 +178,20 @@ def create_series_jobs(stations_data: List[SerieStationData],
 Creates Series Jobs for each SerieStationData received for a given JobConfig.
 Preprocess all years from "Start Date" to "End Date" that will become a job request.
 
+<a id="jobs.process_period"></a>
+
+
+---
+
+#### process\_period
+
+```python
+def process_period(station_code, start_date, end_date, job_config)
+```
+
+Creates Series Jobs for each SerieStationData received for a given JobConfig.
+Preprocess all years from "Start Date" to "End Date" that will become a job request.
+
 <a id="jobs.trigger_job"></a>
 
 
@@ -244,20 +200,20 @@ Preprocess all years from "Start Date" to "End Date" that will become a job requ
 #### trigger\_job
 
 ```python
-def trigger_job(job_config: JobConfig) -> None
+def trigger_job(job_config: JobConfig, filters) -> None
 ```
 
 Triggers an Thread Worker for each pending or falied job entrie in DB for a given JobConfig.
 
-<a id="jobs.handle_job"></a>
+<a id="jobs.handle_job_request"></a>
 
 
 ---
 
-#### handle\_job
+#### handle\_job\_request
 
 ```python
-def handle_job(job: HidroJob, job_config: JobConfig) -> None
+def handle_job_request(job: HidroJob, job_config: JobConfig) -> None
 ```
 
 Request data of an HidroJob.
@@ -285,36 +241,34 @@ Consumes an Queue writen by each worker and write data in batches.
 #### write\_data
 
 ```python
-def write_data(job_config: JobConfig, jobs: List[HidroJob],
-               hidro_data: dict) -> float
+def write_data(job_config: JobConfig, jobs: List[HidroJob], items) -> float
 ```
 
 Insert data into DB and update the jobs as well.
 
-<a id="jobs.validate_data"></a>
+<a id="jobs.validate_series_items"></a>
 
 
 ---
 
-#### validate\_data
+#### validate\_series\_items
 
 ```python
-def validate_data(job_config: JobConfig, items: dict,
-                  job: HidroJob) -> (HidroJob, dict)
+def validate_series_items(job_config: JobConfig, items)
 ```
 
 Validate returned data by the API.
 
-<a id="jobs.data_to_model_orm"></a>
+<a id="jobs.convert_json_items"></a>
 
 
 ---
 
-#### data\_to\_model\_orm
+#### convert\_json\_items
 
 ```python
-def data_to_model_orm(job_config: JobConfig, hidro_data: dict)
+def convert_json_items(job_config, items)
 ```
 
-Convert returned data by the API into the correspondent ORM Model of the job.
+Convert returned data by API to python types.
 

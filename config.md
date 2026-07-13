@@ -4,6 +4,19 @@
 
 Provides general config to HidroDB application.
 
+<a id="config.setup_arguments"></a>
+
+
+---
+
+#### setup\_arguments
+
+```python
+def setup_arguments()
+```
+
+Setup command line arguments.
+
 <a id="config.setup_logger"></a>
 
 
