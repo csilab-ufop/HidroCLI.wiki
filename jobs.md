@@ -254,10 +254,36 @@ Insert data into DB and update the jobs as well.
 #### validate\_series\_items
 
 ```python
-def validate_series_items(job_config: JobConfig, items)
+def validate_series_items(job, job_config: JobConfig, items)
 ```
 
-Validate returned data by the API.
+Validate if returned data by the API has the expected lenght and keys.
+
+<a id="jobs.validate_series_items_date"></a>
+
+
+---
+
+#### validate\_series\_items\_date
+
+```python
+def validate_series_items_date(job, job_config: JobConfig, items)
+```
+
+Validate if returned data by the API has the expected date interval.
+
+<a id="jobs.filter_repeated_series_items"></a>
+
+
+---
+
+#### filter\_repeated\_series\_items
+
+```python
+def filter_repeated_series_items(job_config: JobConfig, items)
+```
+
+Filter repeated items before writing on database.
 
 <a id="jobs.convert_json_items"></a>
 

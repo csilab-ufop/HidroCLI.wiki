@@ -18,6 +18,7 @@ usage: hidrodb [-h] [--hidro HIDRO] [--client CLIENT]
                [--log-level {TRACE,VERBOSE,DEBUG,INFO,WARNING,ERROR}]
                [--skip-series-jobs]
                [--skip-for [{Chuvas,ResumoDescarga,Sedimentos,Cotas,Vazoes,Granulometria,CurvaDescarga,QualAgua,PerfilTransversal} ...]]
+               [--run-for [{Chuvas,ResumoDescarga,Sedimentos,Cotas,Vazoes,Granulometria,CurvaDescarga,QualAgua,PerfilTransversal} ...]]
                [--stations [STATIONS ...]]
 
 options:
@@ -33,6 +34,9 @@ options:
                         Set logging level
   --skip-series-jobs    Skip all series jobs when present
   --skip-for [{Chuvas,ResumoDescarga,Sedimentos,Cotas,Vazoes,Granulometria,CurvaDescarga,QualAgua,PerfilTransversal} ...]
+                        Skip job creation and requesition for the given
+                        choices
+  --run-for [{Chuvas,ResumoDescarga,Sedimentos,Cotas,Vazoes,Granulometria,CurvaDescarga,QualAgua,PerfilTransversal} ...]
                         Skip job creation and requesition for the given
                         choices
   --stations [STATIONS ...]
