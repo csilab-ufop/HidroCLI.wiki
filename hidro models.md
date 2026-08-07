@@ -57,6 +57,24 @@ class Basin(HidroBaseModel)
 
 Database model for storing Basins data.
 
+<a id="models.hidro.Basin.Nome"></a>
+
+
+---
+
+#### Nome
+
+string: name of the hydrographic basin.
+
+<a id="models.hidro.Basin.Codigo"></a>
+
+
+---
+
+#### Codigo
+
+int: unique identifier of hydrographic basin.
+
 
 ---
 
@@ -69,6 +87,33 @@ class SubBasin(HidroBaseModel)
 ```
 
 Database model for storing Sub Basins data.
+
+<a id="models.hidro.SubBasin.Nome"></a>
+
+
+---
+
+#### Nome
+
+string: name of the hydrographic sub-basin.
+
+<a id="models.hidro.SubBasin.Codigo"></a>
+
+
+---
+
+#### Codigo
+
+int: unique identifier of hydrographic sub-basin.
+
+<a id="models.hidro.SubBasin.BaciaCodigo"></a>
+
+
+---
+
+#### BaciaCodigo
+
+int: identifier of which basin the given sub-basin belongs.
 
 
 ---
@@ -83,6 +128,33 @@ class Entity(HidroBaseModel)
 
 Database model for storing Entity data.
 
+<a id="models.hidro.Entity.Nome"></a>
+
+
+---
+
+#### Nome
+
+string: name of the entity.
+
+<a id="models.hidro.Entity.Sigla"></a>
+
+
+---
+
+#### Sigla
+
+string: acronym of the entity.
+
+<a id="models.hidro.Entity.Codigo"></a>
+
+
+---
+
+#### Codigo
+
+int: unique identifier of the entity.
+
 
 ---
 
@@ -96,6 +168,33 @@ class Township(HidroBaseModel)
 
 Database model for storing Township data.
 
+<a id="models.hidro.Township.Nome"></a>
+
+
+---
+
+#### Nome
+
+string: name of the town.
+
+<a id="models.hidro.Township.Codigo"></a>
+
+
+---
+
+#### Codigo
+
+int: unique identifier of the town on Hidro.
+
+<a id="models.hidro.Township.CodigoIBGE"></a>
+
+
+---
+
+#### CodigoIBGE
+
+int: identifier of the town based on IBGE.
+
 
 ---
 
@@ -108,6 +207,54 @@ class River(HidroBaseModel)
 ```
 
 Database model for storing Rivers data.
+
+<a id="models.hidro.River.Nome"></a>
+
+
+---
+
+#### Nome
+
+string: the name of the river.
+
+<a id="models.hidro.River.Codigo"></a>
+
+
+---
+
+#### Codigo
+
+int: unique identifier of the river.
+
+<a id="models.hidro.River.Jurisdicao"></a>
+
+
+---
+
+#### Jurisdicao
+
+int: river jurisdiction.
+1 - Federal
+2 - State
+3 - Undefined
+
+<a id="models.hidro.River.BaciaCodigo"></a>
+
+
+---
+
+#### BaciaCodigo
+
+int: identifier of which basin the given river belongs.
+
+<a id="models.hidro.River.SubBaciaCodigo"></a>
+
+
+---
+
+#### SubBaciaCodigo
+
+int: identifier of which sub-basin the given river belongs.
 
 
 ---
