@@ -17,6 +17,33 @@ class HidroBaseModel(HidroBase)
 
 Abstract model to hold commom attributes to Hidro Models.
 
+<a id="models.hidro.HidroBaseModel.RegistroID"></a>
+
+
+---
+
+#### RegistroID
+
+int: unique record identifier.
+
+<a id="models.hidro.HidroBaseModel.DataIns"></a>
+
+
+---
+
+#### DataIns
+
+datetime: date of insertion of the record.
+
+<a id="models.hidro.HidroBaseModel.DataAlt"></a>
+
+
+---
+
+#### DataAlt
+
+datetime: date of last modification of the record.
+
 
 ---
 
