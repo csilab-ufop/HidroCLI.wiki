@@ -1,3 +1,5 @@
+### Aquiring all basic data
+
 A user can initially obtain only the basic data in order to use the database entries to get specific stations within various contexts. See an example of initial execution:
 
 ```bash
@@ -106,20 +108,41 @@ Enter API password: *******
 [INFO]: Skiping series jobs.
 ```
 
-In a few minutes, it was possible to obtain all basic data, as well as all stations in the national territory. If the *--skip-series-jobs* option were not present, the application would continue execution by acquiring time series data for all acquired stations. Since most studies focus on specific regions, it is possible to obtain granularity using the basic data. Observe:
+In a few minutes, it was possible to obtain all basic data, as well as all stations in the national territory. If the *--skip-series-jobs* option were not present, the application would continue execution by acquiring time series data for all acquired stations. Since most studies focus on specific regions, it is possible to obtain granularity using the basic data.
+
+### Aquiring specific data from a region
+
+Take this use case as example:
+
+"A researcher wants to study flood risk in the Paraopeba River basin, a region with a recent history of critical hydrological events. To do this, the researcher needs time-series data on river levels (stage) from monitoring stations within the basin, as well as the spatial locations of these stations."
+
+Since this hypotetic user knows the name of the river, the following query can be executed:
 
 ```bash
-$ sqlite3 db/hidro.db "SELECT Codigo FROM Municipio WHERE Nome='OURO PRETO'"
-7460000
-$ sqlite3 db/hidro.db "SELECT COUNT(*) FROM Estacao WHERE MunicipioCodigo == 17460000"
-72
+$ sqlite3 db/hidro.db -header "SELECT * FROM Rio WHERE LOWER(Nome) LIKE '%paraopeba%';"
+╭───────────────┬──────────┬────────────┬─────────────┬────────────────┬────────────┬────────────────────────────┬─────────╮
+│     Nome      │  Codigo  │ Jurisdicao │ BaciaCodigo │ SubBaciaCodigo │ RegistroID │          DataIns           │ DataAlt │
+╞═══════════════╪══════════╪════════════╪═════════════╪════════════════╪════════════╪════════════════════════════╪═════════╡
+│ RIO PARAOPEBA │ 40300000 │          2 │           4 │             40 │       6086 │ 2026-08-13 10:39:01.699526 │ NULL    │
+│ RIO PARAOPEBA │ 58642000 │          2 │           5 │             58 │       8911 │ 2026-08-13 10:39:01.700797 │ NULL    │
+╰───────────────┴──────────┴────────────┴─────────────┴────────────────┴────────────┴────────────────────────────┴─────────╯
 ```
 
-The municipality code of Ouro Preto was obtained through the name returned by the **/EstacoesTelemetricas/HidroMunicipio/v1** endpoint. According to the Stations table, every station contains the attribute `MunicipioCodigo`; in the example above, only a count is returned, noting that this municipality has 72 registered stations.
-
+Since stations holds the codes from river, sub-basins and basins, it is possible to aquire the specific stations within those data:
 
 ```bash
-$ python hidrodb --run-for Chuvas --stations "$(sqlite3 db/hidro.db "SELECT Codigo FROM Estacao WHERE MunicipioCodigo == 17460000")"
+$ sqlite3 db/hidro.db "SELECT COUNT(*) FROM Estacao WHERE RioCodigo IN (40300000, 58642000);"
+╭──────────╮
+│ COUNT(*) │
+╞══════════╡
+│       92 │
+╰──────────╯
+```
+
+Now the user knows that the region of interest holds 92 stations, and now it is possible to aquire the specific data from this region:
+
+```bash
+$ python hidrodb --run-for Cotas --stations "$(sqlite3 db/hidro.db "FROM Estacao WHERE RioCodigo IN (40300000, 58642000");"
 
 [INFO]: ====================================
 [INFO]: No pending jobs for Bacia.
@@ -150,17 +173,56 @@ $ python hidrodb --run-for Chuvas --stations "$(sqlite3 db/hidro.db "SELECT Codi
 [INFO]: ====================================
 
 [INFO]: ====================================
-[INFO]: Creating jobs for Chuvas
-[INFO]: Created 87826 jobs for Chuvas in 9.34 seconds
-[INFO]: Initiating 262 jobs for Chuvas
-[INFO]: [WRITER Chuvas]: Total processed Data: 103, Total finished Jobs: 262. 
-[INFO]: [WRITER]: Finished jobs for Chuvas Total processed Data: 103, Total finished Jobs: 262.
-[INFO]: [WRITER]: Total worker elapsed: 1344.4165544509888, Total writer elapsed: 3.6026874353410676.
-[INFO]: Pending: 87556, Failed: 0, Completed: 262
+[INFO]: Skiping job for Chuvas.
+[INFO]: ====================================
 
-[INFO]: No pending jobs for Chuvas.
+[INFO]: ====================================
+[INFO]: Skiping job for ResumoDescarga.
+[INFO]: ====================================
+
+[INFO]: ====================================
+[INFO]: Skiping job for Sedimentos.
+[INFO]: ====================================
+
+[INFO]: ====================================
+[INFO]: Skiping job for Vazoes.
+[INFO]: ====================================
+
+[INFO]: ====================================
+[INFO]: Skiping job for Granulometria.
+[INFO]: ====================================
+
+[INFO]: ====================================
+[INFO]: Skiping job for CurvaDescarga.
+[INFO]: ====================================
+
+[INFO]: ====================================
+[INFO]: Skiping job for QualAgua.
+[INFO]: ====================================
+
+[INFO]: ====================================
+[INFO]: Skiping job for PerfilTransversal.
+[INFO]: ====================================
+
+[INFO]: ====================================
+[INFO]: Creating jobs for Cotas
+[INFO]: Created 17618 jobs for Cotas in 1.48 seconds
+[INFO]: Initiating 116 jobs for Cotas
+[INFO]: [WRITER Cotas]: Total processed Data: 586, Total finished Jobs: 116. 
+[INFO]: [WRITER]: Finished jobs for Cotas Total processed Data: 586, Total finished Jobs: 116.
+[INFO]: [WRITER]: Total worker elapsed: 2920.0324144363403, Total writer elapsed: 12.48312541591713.
+[INFO]: Pending: 17499, Failed: 5, Completed: 111
+
+[INFO]: Initiating 5 jobs for Cotas
+[INFO]: [WRITER Cotas]: Total processed Data: 24, Total finished Jobs: 5. 
+[INFO]: [WRITER]: Finished jobs for Cotas Total processed Data: 24, Total finished Jobs: 5.
+[INFO]: [WRITER]: Total worker elapsed: 48.97978663444519, Total writer elapsed: 8.0868257163811.
+[INFO]: Pending: 17499, Failed: 0, Completed: 116
+
+[INFO]: No pending jobs for Cotas.
 [INFO]: ====================================
 
 ```
 
-In the code above, concatenating the command that returns the station codes of Ouro Preto with the application's *--stations* argument causes only the routines associated with such station codes to be executed. Therefore, any data in a table that relates to the stations table and can derive a set of codes can be used to obtain granular data for a given set. The *--run-for* option was also used so that only historical rainfall series data were collected. Of the 87,826 routines created for all stations, 262 are related to the specified station codes, and all completed successfully.
+
+After some minutes, the user aquired all stage data of the stations within the area of interest, and now he can analyse and work it in whatever way is necessarie for the research.
