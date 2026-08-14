@@ -224,5 +224,7 @@ $ python hidrodb --run-for Cotas --stations "$(sqlite3 db/hidro.db "FROM Estacao
 
 ```
 
+After some minutes, the user aquired all stage data of the stations within the area of interest, and now he can analyse and work it in whatever way is necessarie for the research. There is an [example](https://github.com/ctxmc/hidrodb/blob/main/examples/paraopeba.py) using plotfy as well:
 
-After some minutes, the user aquired all stage data of the stations within the area of interest, and now he can analyse and work it in whatever way is necessarie for the research.
+![Paraopepa Example](https://github.com/ctxmc/hidrodb/blob/main/examples/paraopeba.png?raw=true)
+
