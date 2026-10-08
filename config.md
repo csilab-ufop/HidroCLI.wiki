@@ -2,7 +2,7 @@
 
 # config
 
-Provides general config to HidroDB application.
+Provides general config to HidroCLI application.
 
 <a id="config.setup_arguments"></a>
 
