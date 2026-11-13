@@ -1,84 +1,96 @@
-<a id="models.client"></a>
+# Client Models
 
-# models.client
+ORM models for the local client database. It stores ANA API credentials and tokens plus the persistent job queue used to synchronize the Hidro database.
 
-Provides models for Client Database.
+## Contents
 
+**Authentication**
+
+- [Credentials](#credentials)
+- [Token](#token)
+
+**Job queue**
+
+- [HidroJob (shared fields)](#hidrojob-shared-fields)
+- [BaseJobs](#basejobs)
+- [StationJobs](#stationjobs)
+- [SeriesJobs](#seriesjobs)
+
+## Authentication
+
+### Credentials
+
+*Model: `Credentials`*
+
+ANA API credentials used to request access tokens.
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `RegistroID` | `int` | Unique record identifier. |
+| `ID` | `str` | ANA API username or client identifier. |
+| `Password` | `str` | ANA API password. |
+
+### Token
+
+*Model: `Token`*
+
+Cached access token and expiration; reused while valid.
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `RegistroID` | `int` | Unique record identifier. |
+| `CredentialID` | `int` | Foreign key to the credentials used to obtain the token. |
+| `Token` | `str` | ANA API access token. |
+| `Expires` | `datetime` | Token expiration time. |
+
+## Job queue
+
+### HidroJob (shared fields)
+
+*Model: `HidroJob`*
+
+Shared fields for every persistent job-queue entry.
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `ID` | `int` | Unique job identifier. |
+| `HidroTable` | `str` | Target Hidro table and job name. |
+| `Status` | `int` | Job status.<br>1 - Pending.<br>2 - Failed.<br>3 - Invalid.<br>4 - Corrupted.<br>5 - Completed. |
+
+### BaseJobs
+
+*Model: `BaseJobs`*
+
+Jobs that refresh reference resources. Includes the shared `HidroJob` fields.
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `LastCheck` | `datetime` | Last successful job check. |
+
+### StationJobs
+
+*Model: `StationJobs`*
+
+Jobs that refresh station inventory for one state. Includes the shared `HidroJob` fields.
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `UF` | `str` | State abbreviation used in the API filter. |
+| `LastCheck` | `datetime` | Last successful job check. |
+
+### SeriesJobs
+
+*Model: `SeriesJobs`*
+
+Jobs that request a station time-series window. Includes the shared `HidroJob` fields.
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `StationID` | `int` | Station code whose data will be requested. |
+| `FromDate` | `datetime` | Start of the requested data window. |
+| `ToDate` | `datetime` | End of the requested data window. |
+| `Retries` | `int` | Number of failed attempts; job filters stop after 3. |
 
 ---
 
-<a id="models.client.Credentials"></a>
-
-## Credentials Objects
-
-```python
-class Credentials(ClientBase)
-```
-
-Database model for storing client authentication credentials.
-
-
----
-
-<a id="models.client.Token"></a>
-
-## Token Objects
-
-```python
-class Token(ClientBase)
-```
-
-Database model for storing client token.
-
-
----
-
-<a id="models.client.HidroJob"></a>
-
-## HidroJob Objects
-
-```python
-class HidroJob(ClientBase)
-```
-
-Abstract Database model with basic attributes for a concrete Job Model.
-
-
----
-
-<a id="models.client.BaseJobs"></a>
-
-## BaseJobs Objects
-
-```python
-class BaseJobs(HidroJob)
-```
-
-Database model for storing Base Jobs.
-
-
----
-
-<a id="models.client.StationJobs"></a>
-
-## StationJobs Objects
-
-```python
-class StationJobs(HidroJob)
-```
-
-Database model for storing Station Jobs.
-
-
----
-
-<a id="models.client.SeriesJobs"></a>
-
-## SeriesJobs Objects
-
-```python
-class SeriesJobs(HidroJob)
-```
-
-Database model for storing Series Jobs.
-
+*Generated from `hidrocli/models/client.py` by `hidro-docs`.*
