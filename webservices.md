@@ -41,8 +41,46 @@ Request an token to ANA API and returns it.
 #### request\_job\_data
 
 ```python
-def request_job_data(job_name: str, token: str, params: dict) -> (bool, dict)
+def request_job_data(job_name: str,
+                     token: str,
+                     params: dict,
+                     json_dir: str | None = None) -> (bool, dict)
 ```
 
 Request data to ANA API and returns it.
+
+When ``json_dir`` is given, the returned items are also saved there
+following :func:`json_file_path`.
+
+<a id="webservices.json_file_path"></a>
+
+
+---
+
+#### json\_file\_path
+
+```python
+def json_file_path(job_name: str, params: dict, json_dir: str) -> str
+```
+
+Return the file path where a job payload is saved under ``json_dir``.
+
+The layout mirrors the repository's ``json/`` directory:
+
+- base jobs: ``<dir>/<Job>.json``
+- ``Estacao``: ``<dir>/Estacao/Estacao_<UF>.json``
+- series jobs: ``<dir>/<Job>/station_<code>_<start>_<end>.json``
+
+<a id="webservices.save_json"></a>
+
+
+---
+
+#### save\_json
+
+```python
+def save_json(job_name: str, params: dict, items, json_dir: str) -> str
+```
+
+Save a job payload under ``json_dir`` and return the written path.
 

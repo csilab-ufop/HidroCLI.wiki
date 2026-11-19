@@ -54,3 +54,35 @@ def get_period(model_name: str, only_code=False, with_null_end_date=False)
 
 Returns stations with initial and final periods for an given table in Hidro Database.
 
+<a id="database.hidro.handle_batch_update"></a>
+
+
+---
+
+#### handle\_batch\_update
+
+```python
+def handle_batch_update(job_name: str, items)
+```
+
+Upsert ``items`` into the job's Hidro model.
+
+Only the key columns are read for existing rows; updates are sent through
+ORM bulk mappings and committed once per chunk. This keeps memory flat and
+makes repeated loads actually update existing rows.
+
+Returns the list of newly created rows (not yet inserted).
+
+<a id="database.hidro.get_qual_agua_ids"></a>
+
+
+---
+
+#### get\_qual\_agua\_ids
+
+```python
+def get_qual_agua_ids(items)
+```
+
+Return existing QualAgua ``(station, date) -> RegistroID`` mappings.
+

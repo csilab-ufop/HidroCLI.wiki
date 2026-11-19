@@ -4,6 +4,15 @@
 
 Provides routines to request and sync data on database.
 
+<a id="jobs.JOB_CHUNK_SIZE"></a>
+
+
+---
+
+#### JOB\_CHUNK\_SIZE
+
+Minimum number of jobs to accumulate before one bulk insert.
+
 
 ---
 
@@ -161,7 +170,20 @@ def check_series_job(job_config: JobConfig) -> None
 ```
 
 Checks an JobConfig.
-Create jobs if there is no entries and start pending jobs requisition.
+Create missing station jobs and start pending jobs requisition.
+
+<a id="jobs.trigger_series_jobs"></a>
+
+
+---
+
+#### trigger\_series\_jobs
+
+```python
+def trigger_series_jobs(job_config: JobConfig) -> None
+```
+
+Trigger pending and failed jobs, retrying within the same run.
 
 <a id="jobs.create_series_jobs"></a>
 
@@ -177,6 +199,7 @@ def create_series_jobs(stations_data: List[SerieStationData],
 
 Creates Series Jobs for each SerieStationData received for a given JobConfig.
 Preprocess all years from "Start Date" to "End Date" that will become a job request.
+Jobs are written in bounded chunks to keep memory flat.
 
 <a id="jobs.process_period"></a>
 
@@ -204,6 +227,9 @@ def trigger_job(job_config: JobConfig, filters) -> None
 ```
 
 Triggers an Thread Worker for each pending or falied job entrie in DB for a given JobConfig.
+
+Jobs are streamed in pages and only a bounded number of futures is kept in
+flight. The queue is bounded so slow writes apply backpressure to workers.
 
 <a id="jobs.handle_job_request"></a>
 

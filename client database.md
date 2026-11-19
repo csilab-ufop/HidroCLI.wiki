@@ -93,18 +93,18 @@ def count_job(job_name: str, filters: List[elements]) -> int
 
 Counts jobs registered in Client Database.
 
-<a id="database.client.get_jobs"></a>
+<a id="database.client.get_station_ids"></a>
 
 
 ---
 
-#### get\_jobs
+#### get\_station\_ids
 
 ```python
-def get_jobs(job_name: str, filters: List[elements])
+def get_station_ids(job_name: str, stations=()) -> set
 ```
 
-Returns all Series Jobs on Client Database, yield then in batches
+Return the station IDs that already have a job for ``job_name``.
 
 <a id="database.client.insert_jobs"></a>
 
@@ -131,4 +131,96 @@ def update_jobs(jobs: List[HidroJob], job_name: str) -> None
 ```
 
 Updates a list of Jobs.
+
+<a id="database.client.iter_jobs"></a>
+
+
+---
+
+#### iter\_jobs
+
+```python
+def iter_jobs(job_name: str, filters: List[elements], chunk_size: int = 1000)
+```
+
+Yield jobs in bounded keyset pages.
+
+Only ``chunk_size`` ORM instances are alive at a time, so scheduling a
+table with millions of rows no longer hydrates the whole queue. Instances
+are detached before the session closes so callers can enqueue and mutate
+them safely.
+
+<a id="database.client.job_to_mapping"></a>
+
+
+---
+
+#### job\_to\_mapping
+
+```python
+def job_to_mapping(job: HidroJob) -> dict
+```
+
+Return a bulk-insert mapping for an unsaved job instance.
+
+Bulk mappings bypass the ORM flush, so unset columns are filled from their
+Python-side defaults here (for example ``Retries`` and ``LastCheck``).
+
+<a id="database.client.insert_jobs_bulk"></a>
+
+
+---
+
+#### insert\_jobs\_bulk
+
+```python
+def insert_jobs_bulk(jobs: List[HidroJob]) -> None
+```
+
+Insert jobs with ORM bulk mappings, bypassing the identity map.
+
+<a id="database.client.insert_job_mappings"></a>
+
+
+---
+
+#### insert\_job\_mappings
+
+```python
+def insert_job_mappings(job_name: str, mappings: List[dict]) -> None
+```
+
+Insert a chunk of job mappings without creating ORM instances.
+
+<a id="database.client.update_job_mappings"></a>
+
+
+---
+
+#### update\_job\_mappings
+
+```python
+def update_job_mappings(job_name: str, mappings: List[dict]) -> None
+```
+
+Update a chunk of job mappings; every mapping needs its primary key.
+
+<a id="database.client.reset_series_job_dates"></a>
+
+
+---
+
+#### reset\_series\_job\_dates
+
+```python
+def reset_series_job_dates(job_name: str,
+                           station_ids,
+                           to_date,
+                           chunk_size: int = 1000) -> int
+```
+
+Reset stale yearly series jobs to ``to_date`` with ORM bulk updates.
+
+Status codes are kept as integers because importing ``jobs.JobConfig``
+here would create a circular import.
 
