@@ -106,6 +106,29 @@ The unique key is ``(DataTable, DataID)``. Re-running a job updates the
 mapping to point at the latest job instead of creating a duplicate.
 Records without a job identifier or data identifier are ignored.
 
+<a id="database.client.create_job_filters"></a>
+
+
+---
+
+#### create\_job\_filters
+
+```python
+def create_job_filters(job_name: str,
+                       status: List[int],
+                       last_check: bool,
+                       stations=[],
+                       max_retries=False,
+                       initial_date=None,
+                       final_date=None) -> List[elements]
+```
+
+Build filters for a job table.
+
+``initial_date`` and ``final_date`` restrict series jobs to windows fully
+contained in the requested interval, so legacy jobs outside it are not
+queued for the current run.
+
 <a id="database.client.count_job"></a>
 
 

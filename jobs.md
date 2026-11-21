@@ -4,6 +4,114 @@
 
 Provides routines to request and sync data on database.
 
+<a id="jobs.MAX_WORKERS"></a>
+
+
+---
+
+#### MAX\_WORKERS
+
+Maximum number of worker threads used for parallel requests.
+
+<a id="jobs.BATCH_SIZE"></a>
+
+
+---
+
+#### BATCH\_SIZE
+
+Number of accumulated records or jobs that triggers a database write.
+
+<a id="jobs.SKIP_SERIES_JOBS"></a>
+
+
+---
+
+#### SKIP\_SERIES\_JOBS
+
+Skip every series job when true.
+
+<a id="jobs.SKIP_FOR"></a>
+
+
+---
+
+#### SKIP\_FOR
+
+Series jobs to skip, by name.
+
+<a id="jobs.RUN_FOR"></a>
+
+
+---
+
+#### RUN\_FOR
+
+Series jobs to run; empty means every job not skipped.
+
+<a id="jobs.STATIONS"></a>
+
+
+---
+
+#### STATIONS
+
+Station codes used to restrict series jobs; empty means every station.
+
+<a id="jobs.FILTER"></a>
+
+
+---
+
+#### FILTER
+
+Date field used to filter ANA series requests.
+
+<a id="jobs.INITIAL_DATE"></a>
+
+
+---
+
+#### INITIAL\_DATE
+
+Optional initial date override for series jobs.
+
+<a id="jobs.FINAL_DATE"></a>
+
+
+---
+
+#### FINAL\_DATE
+
+Optional final date override for series jobs.
+
+<a id="jobs.SAVE_JSON"></a>
+
+
+---
+
+#### SAVE\_JSON
+
+Save raw API responses as JSON files.
+
+<a id="jobs.READ_JSON"></a>
+
+
+---
+
+#### READ\_JSON
+
+Reuse cached JSON responses instead of requesting the API.
+
+<a id="jobs.JSON_DIR"></a>
+
+
+---
+
+#### JSON\_DIR
+
+Directory used for cached JSON payloads.
+
 <a id="jobs.JOB_CHUNK_SIZE"></a>
 
 
@@ -214,6 +322,25 @@ def process_period(station_code, start_date, end_date, job_config)
 
 Creates Series Jobs for each SerieStationData received for a given JobConfig.
 Preprocess all years from "Start Date" to "End Date" that will become a job request.
+
+<a id="jobs.update_series_job_windows"></a>
+
+
+---
+
+#### update\_series\_job\_windows
+
+```python
+def update_series_job_windows(job_config: JobConfig, stations_data) -> None
+```
+
+Reconcile existing series jobs with the requested station windows.
+
+Jobs whose dates already match a desired yearly window are kept
+untouched. When a window changed, an overlapping job is reused and its
+dates are updated; if no overlap exists, a new job is inserted. Jobs
+outside the requested interval are kept but are not queued for this run
+(see :func:`create_job_filters`).
 
 <a id="jobs.trigger_job"></a>
 
