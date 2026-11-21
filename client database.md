@@ -2,6 +2,15 @@
 
 # database.client
 
+<a id="database.client.JOB_RECORD_CHUNK"></a>
+
+
+---
+
+#### JOB\_RECORD\_CHUNK
+
+Maximum mapping rows written by one SQLite upsert statement.
+
 <a id="database.client.count_client"></a>
 
 
@@ -79,6 +88,23 @@ def update_token(RegistroID, new_token, new_expires)
 ```
 
 Updates an Token on Client Database
+
+<a id="database.client.upsert_job_records"></a>
+
+
+---
+
+#### upsert\_job\_records
+
+```python
+def upsert_job_records(records: List[dict]) -> int
+```
+
+Insert or refresh the data-row mappings produced by jobs.
+
+The unique key is ``(DataTable, DataID)``. Re-running a job updates the
+mapping to point at the latest job instead of creating a duplicate.
+Records without a job identifier or data identifier are ignored.
 
 <a id="database.client.count_job"></a>
 

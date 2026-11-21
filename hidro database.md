@@ -73,6 +73,22 @@ makes repeated loads actually update existing rows.
 
 Returns the list of newly created rows (not yet inserted).
 
+<a id="database.hidro.get_registro_ids"></a>
+
+
+---
+
+#### get\_registro\_ids
+
+```python
+def get_registro_ids(job_name: str, items)
+```
+
+Return the local ``RegistroID`` for items already written to Hidro DB.
+
+The result follows the order of ``items`` and contains ``None`` for rows
+that could not be matched.
+
 <a id="database.hidro.get_qual_agua_ids"></a>
 
 

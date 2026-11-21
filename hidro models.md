@@ -719,7 +719,7 @@ Cross-section surveys.
 
 | Field | Type | Description |
 | :--- | :--- | :--- |
-| `RegistroID` | `int` | Unique record identifier. |
+| `ANA_RegistroID` | `float` | ANA record identifier used as the external business key. |
 | `EstacaoCodigo` | `int` | Station code identifier of the record. |
 | `NivelConsistencia` | `int` | Indicates the consistency of the record.<br>0 - Raw.<br>1 - Consisted. |
 | `Data` | `datetime` | Date of measurements. |

@@ -15,6 +15,7 @@ ORM models for the local client database. It stores ANA API credentials and toke
 - [BaseJobs](#basejobs)
 - [StationJobs](#stationjobs)
 - [SeriesJobs](#seriesjobs)
+- [JobRecords](#jobrecords)
 
 ## Authentication
 
@@ -90,6 +91,22 @@ Jobs that request a station time-series window. Includes the shared `HidroJob` f
 | `FromDate` | `datetime` | Start of the requested data window. |
 | `ToDate` | `datetime` | End of the requested data window. |
 | `Retries` | `int` | Number of failed attempts; job filters stop after 3. |
+
+### JobRecords
+
+*Model: `JobRecords`*
+
+Maps each written Hidro data row to the latest job that produced it.
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `RegistroID` | `int` | Unique mapping identifier. |
+| `JobID` | `int` | Identifier of the job in ``JobName``'s job table. |
+| `JobName` | `str` | Job name, used to resolve BaseJobs, StationJobs or SeriesJobs. |
+| `DataTable` | `str` | Hidro table that contains the returned data. |
+| `DataID` | `int` | Local RegistroID of the returned row. |
+| `DataIns` | `datetime` | Date the mapping was first created. |
+| `DataAlt` | `datetime` | Date the mapping last changed to another job. |
 
 ---
 
