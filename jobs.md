@@ -228,6 +228,15 @@ Reuse cached JSON responses instead of requesting the API.
 
 Directory used for cached JSON payloads.
 
+<a id="jobs.runner.TRACE_RECORDS"></a>
+
+
+---
+
+#### TRACE_RECORDS
+
+Save JobRecords provenance for each written data row.
+
 <a id="jobs.runner.JOB_CHUNK_SIZE"></a>
 
 
