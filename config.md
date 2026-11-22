@@ -1,6 +1,6 @@
 <a id="config"></a>
 
-# config
+# Config
 
 Provides general config to HidroCLI application.
 
@@ -9,7 +9,7 @@ Provides general config to HidroCLI application.
 
 ---
 
-#### setup\_arguments
+#### setup_arguments
 
 ```python
 def setup_arguments()
@@ -22,7 +22,7 @@ Setup command line arguments.
 
 ---
 
-#### setup\_logger
+#### setup_logger
 
 ```python
 def setup_logger()
@@ -35,7 +35,7 @@ Setup logger object accross application.
 
 ---
 
-#### setup\_database
+#### setup_database
 
 ```python
 def setup_database()

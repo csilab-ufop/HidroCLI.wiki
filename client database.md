@@ -1,13 +1,13 @@
 <a id="database.client"></a>
 
-# database.client
+# Client Database
 
 <a id="database.client.JOB_RECORD_CHUNK"></a>
 
 
 ---
 
-#### JOB\_RECORD\_CHUNK
+#### JOB_RECORD_CHUNK
 
 Maximum mapping rows written by one SQLite upsert statement.
 
@@ -16,7 +16,7 @@ Maximum mapping rows written by one SQLite upsert statement.
 
 ---
 
-#### count\_client
+#### count_client
 
 ```python
 def count_client(model: ClientBase)
@@ -29,7 +29,7 @@ Counts a given Model in Client Database.
 
 ---
 
-#### insert\_credentials
+#### insert_credentials
 
 ```python
 def insert_credentials(user_id, password)
@@ -42,7 +42,7 @@ Insert an Credentials model entrie in Client Database.
 
 ---
 
-#### get\_credentials
+#### get_credentials
 
 ```python
 def get_credentials() -> Credentials
@@ -55,7 +55,7 @@ Gets the first registered Credential on Client Database and returns it.
 
 ---
 
-#### get\_token\_model
+#### get_token_model
 
 ```python
 def get_token_model() -> Token
@@ -68,7 +68,7 @@ Returns the first found Token on Client Database
 
 ---
 
-#### add\_token
+#### add_token
 
 ```python
 def add_token(client_id, token, expires)
@@ -81,7 +81,7 @@ Add an Token to Client Database
 
 ---
 
-#### update\_token
+#### update_token
 
 ```python
 def update_token(RegistroID, new_token, new_expires)
@@ -94,7 +94,7 @@ Updates an Token on Client Database
 
 ---
 
-#### upsert\_job\_records
+#### upsert_job_records
 
 ```python
 def upsert_job_records(records: List[dict]) -> int
@@ -106,12 +106,25 @@ The unique key is ``(DataTable, DataID)``. Re-running a job updates the
 mapping to point at the latest job instead of creating a duplicate.
 Records without a job identifier or data identifier are ignored.
 
+<a id="database.client.get_job_model"></a>
+
+
+---
+
+#### get_job_model
+
+```python
+def get_job_model(name: str)
+```
+
+Return the Client job-queue model for a job name (from the registry).
+
 <a id="database.client.create_job_filters"></a>
 
 
 ---
 
-#### create\_job\_filters
+#### create_job_filters
 
 ```python
 def create_job_filters(job_name: str,
@@ -134,7 +147,7 @@ queued for the current run.
 
 ---
 
-#### count\_job
+#### count_job
 
 ```python
 def count_job(job_name: str, filters: List[elements]) -> int
@@ -147,7 +160,7 @@ Counts jobs registered in Client Database.
 
 ---
 
-#### get\_station\_ids
+#### get_station_ids
 
 ```python
 def get_station_ids(job_name: str, stations=()) -> set
@@ -160,7 +173,7 @@ Return the station IDs that already have a job for ``job_name``.
 
 ---
 
-#### insert\_jobs
+#### insert_jobs
 
 ```python
 def insert_jobs(jobs: List[HidroJob]) -> None
@@ -168,12 +181,25 @@ def insert_jobs(jobs: List[HidroJob]) -> None
 
 Insert a list of Jobs into Client Database.
 
+<a id="database.client.make_series_job"></a>
+
+
+---
+
+#### make_series_job
+
+```python
+def make_series_job(station_id, from_date, to_date, status, hidro_table)
+```
+
+Build a series job instance for a station/time window.
+
 <a id="database.client.update_jobs"></a>
 
 
 ---
 
-#### update\_jobs
+#### update_jobs
 
 ```python
 def update_jobs(jobs: List[HidroJob], job_name: str) -> None
@@ -186,7 +212,7 @@ Updates a list of Jobs.
 
 ---
 
-#### iter\_jobs
+#### iter_jobs
 
 ```python
 def iter_jobs(job_name: str, filters: List[elements], chunk_size: int = 1000)
@@ -204,7 +230,7 @@ them safely.
 
 ---
 
-#### job\_to\_mapping
+#### job_to_mapping
 
 ```python
 def job_to_mapping(job: HidroJob) -> dict
@@ -220,7 +246,7 @@ Python-side defaults here (for example ``Retries`` and ``LastCheck``).
 
 ---
 
-#### insert\_jobs\_bulk
+#### insert_jobs_bulk
 
 ```python
 def insert_jobs_bulk(jobs: List[HidroJob]) -> None
@@ -233,7 +259,7 @@ Insert jobs with ORM bulk mappings, bypassing the identity map.
 
 ---
 
-#### insert\_job\_mappings
+#### insert_job_mappings
 
 ```python
 def insert_job_mappings(job_name: str, mappings: List[dict]) -> None
@@ -246,7 +272,7 @@ Insert a chunk of job mappings without creating ORM instances.
 
 ---
 
-#### update\_job\_mappings
+#### update_job_mappings
 
 ```python
 def update_job_mappings(job_name: str, mappings: List[dict]) -> None
@@ -259,7 +285,7 @@ Update a chunk of job mappings; every mapping needs its primary key.
 
 ---
 
-#### reset\_series\_job\_dates
+#### reset_series_job_dates
 
 ```python
 def reset_series_job_dates(job_name: str,
@@ -269,7 +295,4 @@ def reset_series_job_dates(job_name: str,
 ```
 
 Reset stale yearly series jobs to ``to_date`` with ORM bulk updates.
-
-Status codes are kept as integers because importing ``jobs.JobConfig``
-here would create a circular import.
 

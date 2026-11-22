@@ -1,6 +1,6 @@
 <a id="webservices"></a>
 
-# webservices
+# WebServices
 
 Provides request functionalities to ANA HidroWebservices API
 
@@ -9,7 +9,7 @@ Provides request functionalities to ANA HidroWebservices API
 
 ---
 
-#### request\_hidro\_ws
+#### request_hidro_ws
 
 ```python
 def request_hidro_ws(endpoint, headers, params={})
@@ -26,7 +26,7 @@ Make a request to ANA API and returns the json.
 
 ---
 
-#### request\_token
+#### request_token
 
 ```python
 def request_token(client_id: str,
@@ -42,7 +42,7 @@ Request an token to ANA API and returns it.
 
 ---
 
-#### request\_job\_data
+#### request_job_data
 
 ```python
 def request_job_data(job_name: str,
@@ -77,7 +77,7 @@ failure.
 
 ---
 
-#### json\_file\_path
+#### json_file_path
 
 ```python
 def json_file_path(job_name: str, params: dict, json_dir: str) -> str
@@ -96,7 +96,7 @@ The layout mirrors the repository's ``json/`` directory:
 
 ---
 
-#### load\_response
+#### load_response
 
 ```python
 def load_response(job_name: str, params: dict, json_dir: str)
@@ -109,7 +109,7 @@ Load a job payload saved under ``json_dir`` and return it.
 
 ---
 
-#### save\_response
+#### save_response
 
 ```python
 def save_response(job_name: str, params: dict, items, json_dir: str) -> str

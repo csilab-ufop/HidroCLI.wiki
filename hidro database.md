@@ -1,13 +1,39 @@
 <a id="database.hidro"></a>
 
-# database.hidro
+# Hidro Database
+
+<a id="database.hidro.coerce_value"></a>
+
+
+---
+
+#### coerce_value
+
+```python
+def coerce_value(value)
+```
+
+Best-effort JSON/date coercion for a raw ANA value.
+
+<a id="database.hidro.normalize_items"></a>
+
+
+---
+
+#### normalize_items
+
+```python
+def normalize_items(job_name, items)
+```
+
+Rename ANA keys to model attributes and coerce types in one pass.
 
 <a id="database.hidro.insert_hidro"></a>
 
 
 ---
 
-#### insert\_hidro
+#### insert_hidro
 
 ```python
 def insert_hidro(collection: List[HidroBase], expire=True) -> List[HidroBase]
@@ -15,12 +41,25 @@ def insert_hidro(collection: List[HidroBase], expire=True) -> List[HidroBase]
 
 Insert a list of Hidro ORM Model into Hidro Database
 
+<a id="database.hidro.make_vertical_cross_section"></a>
+
+
+---
+
+#### make_vertical_cross_section
+
+```python
+def make_vertical_cross_section(item: dict, parent_id: int)
+```
+
+Build a vertical cross-section row linked to its parent section.
+
 <a id="database.hidro.count_hidro"></a>
 
 
 ---
 
-#### count\_hidro
+#### count_hidro
 
 ```python
 def count_hidro(model: HidroBase)
@@ -33,7 +72,7 @@ Counts a given Model in Hidro Database.
 
 ---
 
-#### get\_states
+#### get_states
 
 ```python
 def get_states() -> State
@@ -46,7 +85,7 @@ Returns registered States in Hidro Database.
 
 ---
 
-#### get\_period
+#### get_period
 
 ```python
 def get_period(model_name: str, only_code=False, with_null_end_date=False)
@@ -59,7 +98,7 @@ Returns stations with initial and final periods for an given table in Hidro Data
 
 ---
 
-#### handle\_batch\_update
+#### handle_batch_update
 
 ```python
 def handle_batch_update(job_name: str, items)
@@ -78,7 +117,7 @@ Returns the list of newly created rows (not yet inserted).
 
 ---
 
-#### get\_registro\_ids
+#### get_registro_ids
 
 ```python
 def get_registro_ids(job_name: str, items)
@@ -94,7 +133,7 @@ that could not be matched.
 
 ---
 
-#### get\_qual\_agua\_ids
+#### get_qual_agua_ids
 
 ```python
 def get_qual_agua_ids(items)
