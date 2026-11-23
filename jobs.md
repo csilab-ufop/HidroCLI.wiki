@@ -138,6 +138,15 @@ Frozen run configuration, set once by :func:`run` before jobs execute.
 
 Minimum number of jobs to accumulate before one bulk insert.
 
+<a id="jobs.runner.PROGRESS_INTERVAL"></a>
+
+
+---
+
+#### PROGRESS_INTERVAL
+
+Seconds between progress lines emitted by the writer thread.
+
 
 ---
 
@@ -285,13 +294,17 @@ outside the requested interval are kept but are not queued for this run
 #### trigger_job
 
 ```python
-def trigger_job(job_config: JobConfig, filters) -> None
+def trigger_job(job_config: JobConfig, filters, total: int) -> None
 ```
 
 Triggers an Thread Worker for each pending or falied job entrie in DB for a given JobConfig.
 
 Jobs are streamed in pages and only a bounded number of futures is kept in
 flight. The queue is bounded so slow writes apply backpressure to workers.
+
+A tqdm bar reports jobs completed against ``total`` on a terminal. When
+output is redirected the bar is disabled and the writer's throttled
+heartbeat lines report progress instead.
 
 <a id="jobs.runner.SERVER_ERROR_BACKOFF"></a>
 
@@ -324,11 +337,15 @@ Validate data on success return, and convert to ORM model before writing on Queu
 #### db_writer
 
 ```python
-def db_writer() -> None
+def db_writer(interactive=False) -> None
 ```
 
 Single Writer Thread running during an Job.
 Consumes an Queue writen by each worker and write data in batches.
+
+When ``interactive`` is true (a live tqdm bar is active), the writer skips
+the throttled heartbeat and final summary, since the bar reports progress.
+Otherwise (output is redirected) it emits those lines.
 
 <a id="jobs.runner.write_data"></a>
 
