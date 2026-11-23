@@ -120,122 +120,14 @@ Return the series job names.
 
 Provides routines to request and sync data on database.
 
-<a id="jobs.runner.MAX_WORKERS"></a>
+<a id="jobs.runner.CONFIG"></a>
 
 
 ---
 
-#### MAX_WORKERS
+#### CONFIG
 
-Maximum number of worker threads used for parallel requests.
-
-<a id="jobs.runner.BATCH_SIZE"></a>
-
-
----
-
-#### BATCH_SIZE
-
-Number of accumulated records or jobs that triggers a database write.
-
-<a id="jobs.runner.SKIP_SERIES_JOBS"></a>
-
-
----
-
-#### SKIP_SERIES_JOBS
-
-Skip every series job when true.
-
-<a id="jobs.runner.SKIP_FOR"></a>
-
-
----
-
-#### SKIP_FOR
-
-Series jobs to skip, by name.
-
-<a id="jobs.runner.RUN_FOR"></a>
-
-
----
-
-#### RUN_FOR
-
-Series jobs to run; empty means every job not skipped.
-
-<a id="jobs.runner.STATIONS"></a>
-
-
----
-
-#### STATIONS
-
-Station codes used to restrict series jobs; empty means every station.
-
-<a id="jobs.runner.FILTER"></a>
-
-
----
-
-#### FILTER
-
-Date field used to filter ANA series requests.
-
-<a id="jobs.runner.INITIAL_DATE"></a>
-
-
----
-
-#### INITIAL_DATE
-
-Optional initial date override for series jobs.
-
-<a id="jobs.runner.FINAL_DATE"></a>
-
-
----
-
-#### FINAL_DATE
-
-Optional final date override for series jobs.
-
-<a id="jobs.runner.SAVE_JSON"></a>
-
-
----
-
-#### SAVE_JSON
-
-Save raw API responses as JSON files.
-
-<a id="jobs.runner.READ_JSON"></a>
-
-
----
-
-#### READ_JSON
-
-Reuse cached JSON responses instead of requesting the API.
-
-<a id="jobs.runner.JSON_DIR"></a>
-
-
----
-
-#### JSON_DIR
-
-Directory used for cached JSON payloads.
-
-<a id="jobs.runner.TRACE_RECORDS"></a>
-
-
----
-
-#### TRACE_RECORDS
-
-Save JobRecords provenance for each written data row.
+Frozen run configuration, set once by :func:`run` before jobs execute.
 
 <a id="jobs.runner.JOB_CHUNK_SIZE"></a>
 
@@ -401,6 +293,15 @@ Triggers an Thread Worker for each pending or falied job entrie in DB for a give
 Jobs are streamed in pages and only a bounded number of futures is kept in
 flight. The queue is bounded so slow writes apply backpressure to workers.
 
+<a id="jobs.runner.SERVER_ERROR_BACKOFF"></a>
+
+
+---
+
+#### SERVER_ERROR_BACKOFF
+
+Seconds the whole worker pool pauses after a 5xx server response.
+
 <a id="jobs.runner.handle_job_request"></a>
 
 
@@ -493,4 +394,17 @@ def convert_json_items(job_config, items)
 ```
 
 Coerce string values to Python types (keeps the raw ANA keys).
+
+<a id="jobs.runner.run"></a>
+
+
+---
+
+#### run
+
+```python
+def run(config: Config)
+```
+
+Run every base and series job using ``config``.
 

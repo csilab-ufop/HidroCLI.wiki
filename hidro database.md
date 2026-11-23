@@ -54,19 +54,6 @@ def make_vertical_cross_section(item: dict, parent_id: int)
 
 Build a vertical cross-section row linked to its parent section.
 
-<a id="database.hidro.count_hidro"></a>
-
-
----
-
-#### count_hidro
-
-```python
-def count_hidro(model: HidroBase)
-```
-
-Counts a given Model in Hidro Database.
-
 <a id="database.hidro.get_states"></a>
 
 

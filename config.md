@@ -4,18 +4,35 @@
 
 Provides general config to HidroCLI application.
 
-<a id="config.setup_arguments"></a>
+
+---
+
+<a id="config.Config"></a>
+
+## Config Objects
+
+```python
+class Config(NamedTuple)
+```
+
+Frozen run configuration built once from command-line arguments.
+
+Holds the user-facing settings that would otherwise live as mutable module
+globals. ``JOB_CHUNK_SIZE`` and ``SERVER_ERROR_BACKOFF`` stay plain module
+constants in ``hidrocli.jobs.runner``: they are tuning knobs, not CLI flags.
+
+<a id="config.parse_config"></a>
 
 
 ---
 
-#### setup_arguments
+#### parse_config
 
 ```python
-def setup_arguments()
+def parse_config(argv=None)
 ```
 
-Setup command line arguments.
+Parse command-line arguments into a frozen :class:`Config`.
 
 <a id="config.setup_logger"></a>
 
@@ -25,7 +42,7 @@ Setup command line arguments.
 #### setup_logger
 
 ```python
-def setup_logger()
+def setup_logger(config: Config = Config())
 ```
 
 Setup logger object accross application.
@@ -38,7 +55,7 @@ Setup logger object accross application.
 #### setup_database
 
 ```python
-def setup_database()
+def setup_database(config: Config)
 ```
 
 Setup Hidro and Client Database.

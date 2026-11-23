@@ -225,22 +225,6 @@ table with millions of rows no longer hydrates the whole queue. Instances
 are detached before the session closes so callers can enqueue and mutate
 them safely.
 
-<a id="database.client.job_to_mapping"></a>
-
-
----
-
-#### job_to_mapping
-
-```python
-def job_to_mapping(job: HidroJob) -> dict
-```
-
-Return a bulk-insert mapping for an unsaved job instance.
-
-Bulk mappings bypass the ORM flush, so unset columns are filled from their
-Python-side defaults here (for example ``Retries`` and ``LastCheck``).
-
 <a id="database.client.insert_jobs_bulk"></a>
 
 
@@ -253,19 +237,6 @@ def insert_jobs_bulk(jobs: List[HidroJob]) -> None
 ```
 
 Insert jobs with ORM bulk mappings, bypassing the identity map.
-
-<a id="database.client.insert_job_mappings"></a>
-
-
----
-
-#### insert_job_mappings
-
-```python
-def insert_job_mappings(job_name: str, mappings: List[dict]) -> None
-```
-
-Insert a chunk of job mappings without creating ORM instances.
 
 <a id="database.client.update_job_mappings"></a>
 
