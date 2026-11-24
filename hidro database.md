@@ -80,24 +80,21 @@ def get_period(model_name: str, only_code=False, with_null_end_date=False)
 
 Returns stations with initial and final periods for an given table in Hidro Database.
 
-<a id="database.hidro.handle_batch_update"></a>
+<a id="database.hidro.upsert_items"></a>
 
 
 ---
 
-#### handle_batch_update
+#### upsert_items
 
 ```python
-def handle_batch_update(job_name: str, items)
+def upsert_items(job_name: str, items) -> int
 ```
 
-Upsert ``items`` into the job's Hidro model.
+Insert or update ``items`` for the job's Hidro model.
 
-Only the key columns are read for existing rows; updates are sent through
-ORM bulk mappings and committed once per chunk. This keeps memory flat and
-makes repeated loads actually update existing rows.
-
-Returns the list of newly created rows (not yet inserted).
+Existing rows are updated with ORM bulk mappings; new rows are inserted
+with a Core executemany. Returns the number of new rows inserted.
 
 <a id="database.hidro.get_registro_ids"></a>
 

@@ -129,14 +129,17 @@ Provides routines to request and sync data on database.
 
 Frozen run configuration, set once by :func:`run` before jobs execute.
 
-<a id="jobs.runner.JOB_CHUNK_SIZE"></a>
+<a id="jobs.runner.BULK_SIZE"></a>
 
 
 ---
 
-#### JOB_CHUNK_SIZE
+#### BULK_SIZE
 
-Minimum number of jobs to accumulate before one bulk insert.
+Minimum jobs or rows accumulated before one bulk write.
+
+Independent of ``--batch-size`` (which bounds the scheduling page and queue):
+a larger batch means fewer SQLite commits without hydrating more jobs.
 
 <a id="jobs.runner.PROGRESS_INTERVAL"></a>
 
@@ -146,6 +149,104 @@ Minimum number of jobs to accumulate before one bulk insert.
 #### PROGRESS_INTERVAL
 
 Seconds between progress lines emitted by the writer thread.
+
+<a id="jobs.runner.ADAPTIVE_INITIAL"></a>
+
+
+---
+
+#### ADAPTIVE_INITIAL
+
+Initial in-flight request limit for adaptive concurrency.
+
+<a id="jobs.runner.ADAPTIVE_INCREASE_AFTER"></a>
+
+
+---
+
+#### ADAPTIVE_INCREASE_AFTER
+
+Successful requests before the additive limit grows by one, after a throttle.
+
+<a id="jobs.runner.ADAPTIVE_PAUSE"></a>
+
+
+---
+
+#### ADAPTIVE_PAUSE
+
+Base pause (seconds) after the API asks us to slow down.
+
+
+---
+
+<a id="jobs.runner._AdaptiveLimiter"></a>
+
+## _AdaptiveLimiter Objects
+
+```python
+class _AdaptiveLimiter()
+```
+
+Limit in-flight requests and adapt to server back-pressure.
+
+The limit doubles each full window of successes during the initial ramp
+(TCP-style slow start), then grows additively after a throttle. A throttle
+response (429/5xx) halves the limit and applies a short jittered pause so
+retries do not synchronise. This avoids bursting the API without a fixed
+cap while still reaching the server's capacity quickly.
+
+<a id="jobs.runner._AdaptiveLimiter.acquire"></a>
+
+
+---
+
+#### acquire
+
+```python
+def acquire() -> None
+```
+
+Block until an in-flight slot is available.
+
+<a id="jobs.runner._AdaptiveLimiter.release"></a>
+
+
+---
+
+#### release
+
+```python
+def release() -> None
+```
+
+Return an in-flight slot.
+
+<a id="jobs.runner._AdaptiveLimiter.success"></a>
+
+
+---
+
+#### success
+
+```python
+def success() -> None
+```
+
+Record a successful request and grow the limit.
+
+<a id="jobs.runner._AdaptiveLimiter.throttled"></a>
+
+
+---
+
+#### throttled
+
+```python
+def throttled() -> None
+```
+
+Halve the limit and pause briefly after a throttle response.
 
 
 ---
@@ -297,23 +398,15 @@ outside the requested interval are kept but are not queued for this run
 def trigger_job(job_config: JobConfig, filters, total: int) -> None
 ```
 
-Triggers an Thread Worker for each pending or falied job entrie in DB for a given JobConfig.
+Request every pending or failed job of one JobConfig.
 
 Jobs are streamed in pages and only a bounded number of futures is kept in
 flight. The queue is bounded so slow writes apply backpressure to workers.
+A tqdm bar reports jobs completed against ``total`` on a terminal; when
+output is redirected the writer's throttled heartbeat lines report progress
+instead.
 
-A tqdm bar reports jobs completed against ``total`` on a terminal. When
-output is redirected the bar is disabled and the writer's throttled
-heartbeat lines report progress instead.
-
-<a id="jobs.runner.SERVER_ERROR_BACKOFF"></a>
-
-
----
-
-#### SERVER_ERROR_BACKOFF
-
-Seconds the whole worker pool pauses after a 5xx server response.
+Network runs use an adaptive in-flight limiter so the API is not bursted.
 
 <a id="jobs.runner.handle_job_request"></a>
 
@@ -326,8 +419,10 @@ Seconds the whole worker pool pauses after a 5xx server response.
 def handle_job_request(job: HidroJob, job_config: JobConfig) -> None
 ```
 
-Request data of an HidroJob.
-Validate data on success return, and convert to ORM model before writing on Queue.
+Request one job, validate it and enqueue the result.
+
+Skips the write for unauthorized or transient request errors, leaving the
+job PENDING so a later run retries it.
 
 <a id="jobs.runner.db_writer"></a>
 
@@ -398,19 +493,6 @@ def filter_repeated_series_items(job_config: JobConfig, items)
 ```
 
 Filter repeated items before writing on database.
-
-<a id="jobs.runner.convert_json_items"></a>
-
-
----
-
-#### convert_json_items
-
-```python
-def convert_json_items(job_config, items)
-```
-
-Coerce string values to Python types (keeps the raw ANA keys).
 
 <a id="jobs.runner.run"></a>
 
