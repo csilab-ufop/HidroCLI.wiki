@@ -17,6 +17,7 @@ Each model is documented on its own page.
 - [BaseJobs](client-model-basejobs.md)
 - [StationJobs](client-model-stationjobs.md)
 - [SeriesJobs](client-model-seriesjobs.md)
+- [TelemetryJobs](client-model-telemetryjobs.md)
 - [JobRecords](client-model-jobrecords.md)
 
 ---

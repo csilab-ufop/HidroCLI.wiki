@@ -23,6 +23,7 @@ erDiagram
     Estacao ||--o{ QualAgua : "records"
     Estacao ||--o{ Granulometria : "records"
     Estacao ||--o{ PerfilTransversal : "records"
+    Estacao ||--o{ Telemetria : "records"
     QualAgua ||--o{ QualAguaStatus : "status flags"
     PerfilTransversal ||--o{ PerfilTransversalVert : "verticals"
 ```
@@ -58,6 +59,7 @@ Cardinalities are conceptual: relationships are keyed by `EstacaoCodigo` and `Re
 - [Granulometria](hidro-model-granulometry.md)
 - [PerfilTransversal](hidro-model-crosssection.md)
 - [PerfilTransversalVert](hidro-model-verticalcrosssection.md)
+- [Telemetria](hidro-model-telemetry.md)
 
 ## Shared fields
 

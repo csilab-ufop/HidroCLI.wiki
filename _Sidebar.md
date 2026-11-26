@@ -38,6 +38,7 @@
   - [Granulometria](hidro-model-granulometry)
   - [PerfilTransversal](hidro-model-crosssection)
   - [PerfilTransversalVert](hidro-model-verticalcrosssection)
+  - [Telemetria](hidro-model-telemetry)
 
 **Client Models**
 
@@ -48,4 +49,5 @@
   - [BaseJobs](client-model-basejobs)
   - [StationJobs](client-model-stationjobs)
   - [SeriesJobs](client-model-seriesjobs)
+  - [TelemetryJobs](client-model-telemetryjobs)
   - [JobRecords](client-model-jobrecords)

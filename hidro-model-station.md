@@ -100,7 +100,7 @@ Hydrometeorological stations, including location, operator, observation periods,
 
 ## Related
 
-[Municipio](hidro-model-township) · [Rio](hidro-model-river) · [Chuvas](hidro-model-rain) · [Cotas](hidro-model-stage) · [Vazoes](hidro-model-flowrate) · [ResumoDescarga](hidro-model-dischargemeasurement) · [Sedimentos](hidro-model-sediments) · [CurvaDescarga](hidro-model-ratingcurve) · [QualAgua](hidro-model-waterquality) · [Granulometria](hidro-model-granulometry) · [PerfilTransversal](hidro-model-crosssection)
+[Municipio](hidro-model-township) · [Rio](hidro-model-river) · [Chuvas](hidro-model-rain) · [Cotas](hidro-model-stage) · [Vazoes](hidro-model-flowrate) · [ResumoDescarga](hidro-model-dischargemeasurement) · [Sedimentos](hidro-model-sediments) · [CurvaDescarga](hidro-model-ratingcurve) · [QualAgua](hidro-model-waterquality) · [Granulometria](hidro-model-granulometry) · [PerfilTransversal](hidro-model-crosssection) · [Telemetria](hidro-model-telemetry)
 
 
 [← Hidro Models](hidro-models)

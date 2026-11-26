@@ -168,6 +168,32 @@ def get_station_ids(job_name: str, stations=()) -> set
 
 Return the station IDs that already have a job for ``job_name``.
 
+<a id="database.client.get_telemetry_job_keys"></a>
+
+
+---
+
+#### get_telemetry_job_keys
+
+```python
+def get_telemetry_job_keys(job_name: str, station_ids)
+```
+
+Return ``{(StationID, date): (ID, Range)}`` for the given stations.
+
+<a id="database.client.get_telemetry_job_bounds"></a>
+
+
+---
+
+#### get_telemetry_job_bounds
+
+```python
+def get_telemetry_job_bounds(job_name: str, station_ids)
+```
+
+Return ``{StationID: latest Date}`` for the given telemetry stations.
+
 <a id="database.client.insert_jobs"></a>
 
 

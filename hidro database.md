@@ -80,6 +80,23 @@ def get_period(model_name: str, only_code=False, with_null_end_date=False)
 
 Returns stations with initial and final periods for an given table in Hidro Database.
 
+<a id="database.hidro.get_telemetry_stations"></a>
+
+
+---
+
+#### get_telemetry_stations
+
+```python
+def get_telemetry_stations(station_codes=None)
+```
+
+Return stations that have an inventory telemetry period.
+
+Yields ``(Codigo, PeriodoTelemetricaInicio, PeriodoTelemetricaFim)`` rows
+for stations whose start date is known. When ``station_codes`` is given,
+only those codes are returned.
+
 <a id="database.hidro.upsert_items"></a>
 
 

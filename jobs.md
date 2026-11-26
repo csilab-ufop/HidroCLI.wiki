@@ -114,6 +114,19 @@ def series_job_names()
 
 Return the series job names.
 
+<a id="jobs.selectable_job_names"></a>
+
+
+---
+
+#### selectable_job_names
+
+```python
+def selectable_job_names()
+```
+
+Return every job name accepted by ``--skip-for`` / ``--run-for``.
+
 <a id="jobs.runner"></a>
 
 # jobs.runner
@@ -140,6 +153,15 @@ Minimum jobs or rows accumulated before one bulk write.
 
 Independent of ``--batch-size`` (which bounds the scheduling page and queue):
 a larger batch means fewer SQLite commits without hydrating more jobs.
+
+<a id="jobs.runner.SERIES_RETRY_DEPTH"></a>
+
+
+---
+
+#### SERIES_RETRY_DEPTH
+
+Additional same-run retry passes after the first series scheduling pass.
 
 <a id="jobs.runner.PROGRESS_INTERVAL"></a>
 
@@ -274,6 +296,70 @@ class QueueData(NamedTuple)
 
 Interface data expected by the writer thread.
 
+<a id="jobs.runner.telemetry_range"></a>
+
+
+---
+
+#### telemetry_range
+
+```python
+def telemetry_range(remaining: timedelta) -> str
+```
+
+Return the smallest range token that covers ``remaining``.
+
+<a id="jobs.runner.telemetry_windows"></a>
+
+
+---
+
+#### telemetry_windows
+
+```python
+def telemetry_windows(start, end, active=False)
+```
+
+Return ``(Date, Range)`` windows for a station telemetry period.
+
+A midnight Fim is treated as inclusive dates. A Fim with a time uses the
+exact datetime difference, allowing HORA/MINUTO tails. An active station
+(null Fim) always uses DIAS_30. A sub-day range is only used for the final
+tail, because Data de Busca is date-only.
+
+<a id="jobs.runner.create_telemetry_jobs"></a>
+
+
+---
+
+#### create_telemetry_jobs
+
+```python
+def create_telemetry_jobs(stations, job_config, today=None) -> None
+```
+
+Create or update the telemetry jobs for the given station rows.
+
+Stations are processed in bounded batches. A station is never split across
+batches, so the same ``(StationID, Date)`` window cannot be inserted twice.
+
+<a id="jobs.runner.check_telemetry_job"></a>
+
+
+---
+
+#### check_telemetry_job
+
+```python
+def check_telemetry_job(job_config: JobConfig) -> None
+```
+
+Create/update telemetry jobs, then request the pending or failed ones.
+
+Stations without any job get a full plan. Existing stations are only
+reconciled when a date window was requested, otherwise only active
+stations receive new tail windows once the latest one is exhausted.
+
 <a id="jobs.runner.get_token"></a>
 
 
@@ -326,18 +412,18 @@ def check_series_job(job_config: JobConfig) -> None
 Checks an JobConfig.
 Create missing station jobs and start pending jobs requisition.
 
-<a id="jobs.runner.trigger_series_jobs"></a>
+<a id="jobs.runner.trigger_jobs"></a>
 
 
 ---
 
-#### trigger_series_jobs
+#### trigger_jobs
 
 ```python
-def trigger_series_jobs(job_config: JobConfig) -> None
+def trigger_jobs(job_config: JobConfig, retry_depth: int = 0) -> None
 ```
 
-Trigger pending and failed jobs, retrying within the same run.
+Trigger pending and failed jobs, optionally retrying within the run.
 
 <a id="jobs.runner.create_series_jobs"></a>
 
@@ -347,12 +433,18 @@ Trigger pending and failed jobs, retrying within the same run.
 #### create_series_jobs
 
 ```python
-def create_series_jobs(stations_data: List, job_config: JobConfig) -> None
+def create_series_jobs(stations_data: List,
+                       job_config: JobConfig,
+                       bar=None,
+                       stats=None) -> int
 ```
 
 Creates Series Jobs for each station received for a given JobConfig.
 Preprocess all years from "Start Date" to "End Date" that will become a job request.
 Jobs are written in bounded chunks to keep memory flat.
+
+``bar`` and ``stats`` may be shared with the date-window reconciliation step
+so one Check bar reports both created and updated jobs.
 
 <a id="jobs.runner.process_period"></a>
 
@@ -376,7 +468,10 @@ Preprocess all years from "Start Date" to "End Date" that will become a job requ
 #### update_series_job_windows
 
 ```python
-def update_series_job_windows(job_config: JobConfig, stations_data) -> None
+def update_series_job_windows(job_config: JobConfig,
+                              stations_data,
+                              bar=None,
+                              stats=None)
 ```
 
 Reconcile existing series jobs with the requested station windows.
@@ -386,6 +481,9 @@ untouched. When a window changed, an overlapping job is reused and its
 dates are updated; if no overlap exists, a new job is inserted. Jobs
 outside the requested interval are kept but are not queued for this run
 (see :func:`create_job_filters`).
+
+``bar`` and ``stats`` may be shared with missing-job creation so one Check
+bar reports both created and updated jobs.
 
 <a id="jobs.runner.trigger_job"></a>
 
