@@ -4,6 +4,19 @@ ORM models for the local client database. It stores ANA API credentials and toke
 
 Each model is documented on its own page.
 
+## Relationships
+
+```mermaid
+erDiagram
+    BaseJobs ||--o{ JobRecords : "produces"
+    Credentials ||--o{ Token : "references"
+    SeriesJobs ||--o{ JobRecords : "produces"
+    StationJobs ||--o{ JobRecords : "produces"
+    TelemetryJobs ||--o{ JobRecords : "produces"
+```
+
+Only `Token.CredentialID` is database-enforced; `JobRecords.JobID` is a loose reference to one of the four job tables.
+
 ## Contents
 
 **Authentication**

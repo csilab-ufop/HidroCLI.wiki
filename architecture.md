@@ -102,21 +102,6 @@ flowchart LR
 `hidrocli_docs` is build tooling; it reads the source and wiki, and is not part
 of the runtime path.
 
-## Client database relationships
-
-Real foreign keys from SQLAlchemy metadata plus conceptual `JobRecords` links.
-Only `Token.CredentialID` is database-enforced; `JobRecords.JobID` is a loose
-reference to one of the four job tables.
-
-```mermaid
-erDiagram
-    BaseJobs ||--o{ JobRecords : "produces"
-    Credentials ||--o{ Token : "references"
-    SeriesJobs ||--o{ JobRecords : "produces"
-    StationJobs ||--o{ JobRecords : "produces"
-    TelemetryJobs ||--o{ JobRecords : "produces"
-```
-
 ## Job statuses
 
 | Value | Status | Meaning |

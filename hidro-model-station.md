@@ -14,10 +14,10 @@ Hydrometeorological stations, including location, operator, observation periods,
 | `Nome` | `str` | `Estacao_Nome` | — | Name of the station. |
 | `CodigoAdicional` | `str` | `Codigo_Adicional` | — | Original or additional identifier of the station. |
 | `BaciaCodigo` | `int` | `codigobacia` | — | Identifier of the basin where is the station. |
-| `SubBaciaCodigo` | `int` | `Sub_Bacia_Codigo` | — | Identifier of the sub-basin where is the station. |
-| `RioCodigo` | `int` | `Rio_Codigo` | — | Identifier of the river where is the station. |
-| `MunicipioCodigo` | `int` | `Municipio_Codigo` | — | Identifier of the town which the station is located. |
-| `EstadoSigla` | `str` | `UF_Estacao` | — | Acronym of the state where the station is located. |
+| `SubBaciaCodigo` | `int` | `Sub_Bacia_Codigo` | FK | Identifier of the sub-basin where is the station. |
+| `RioCodigo` | `int` | `Rio_Codigo` | FK | Identifier of the river where is the station. |
+| `MunicipioCodigo` | `int` | `Municipio_Codigo` | FK | Identifier of the town which the station is located. |
+| `EstadoSigla` | `str` | `UF_Estacao` | FK | Acronym of the state where the station is located. |
 
 ## Location
 
@@ -100,7 +100,7 @@ Hydrometeorological stations, including location, operator, observation periods,
 
 ## Related
 
-[Municipio](hidro-model-township) · [Rio](hidro-model-river) · [Chuvas](hidro-model-rain) · [Cotas](hidro-model-stage) · [Vazoes](hidro-model-flowrate) · [ResumoDescarga](hidro-model-dischargemeasurement) · [Sedimentos](hidro-model-sediments) · [CurvaDescarga](hidro-model-ratingcurve) · [QualAgua](hidro-model-waterquality) · [Granulometria](hidro-model-granulometry) · [PerfilTransversal](hidro-model-crosssection) · [Telemetria](hidro-model-telemetry)
+[Chuvas](hidro-model-rain) · [Cotas](hidro-model-stage) · [CurvaDescarga](hidro-model-ratingcurve) · [Granulometria](hidro-model-granulometry) · [PerfilTransversal](hidro-model-crosssection) · [QualAgua](hidro-model-waterquality) · [ResumoDescarga](hidro-model-dischargemeasurement) · [Sedimentos](hidro-model-sediments) · [Telemetria](hidro-model-telemetry) · [Vazoes](hidro-model-flowrate) · [Estado](hidro-model-state) · [Municipio](hidro-model-township) · [Rio](hidro-model-river) · [SubBacia](hidro-model-subbasin)
 
 
 [← Hidro Models](hidro-models)

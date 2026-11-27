@@ -8,27 +8,29 @@ Each model is documented on its own page. Browse the [shared fields](#shared-fie
 
 ```mermaid
 erDiagram
-    Bacia ||--o{ SubBacia : "contains"
-    Bacia ||--o{ Rio : "contains"
-    SubBacia ||--o{ Rio : "contains"
-    Estado ||--o{ Municipio : "contains"
-    Municipio ||--o{ Estacao : "locates"
-    Rio ||--o{ Estacao : "on"
+    Bacia ||--o{ Rio : "references"
+    Bacia ||--o{ SubBacia : "references"
     Estacao ||--o{ Chuvas : "records"
     Estacao ||--o{ Cotas : "records"
-    Estacao ||--o{ Vazoes : "records"
-    Estacao ||--o{ ResumoDescarga : "records"
-    Estacao ||--o{ Sedimentos : "records"
     Estacao ||--o{ CurvaDescarga : "records"
-    Estacao ||--o{ QualAgua : "records"
     Estacao ||--o{ Granulometria : "records"
     Estacao ||--o{ PerfilTransversal : "records"
+    Estacao ||--o{ QualAgua : "records"
+    Estacao ||--o{ ResumoDescarga : "records"
+    Estacao ||--o{ Sedimentos : "records"
     Estacao ||--o{ Telemetria : "records"
-    QualAgua ||--o{ QualAguaStatus : "status flags"
-    PerfilTransversal ||--o{ PerfilTransversalVert : "verticals"
+    Estacao ||--o{ Vazoes : "records"
+    Estado ||--o{ Estacao : "references"
+    Estado ||--o{ Municipio : "contains"
+    Municipio ||--o{ Estacao : "references"
+    PerfilTransversal ||--o{ PerfilTransversalVert : "references"
+    QualAgua ||--o{ QualAguaStatus : "references"
+    Rio ||--o{ Estacao : "references"
+    SubBacia ||--o{ Estacao : "references"
+    SubBacia ||--o{ Rio : "references"
 ```
 
-Cardinalities are conceptual: relationships are keyed by `EstacaoCodigo` and `RegistroID`, not database-enforced foreign keys.
+Foreign-key edges come from the SQLAlchemy models. Enforcement is intentionally off; conceptual edges are keyed by `EstacaoCodigo` or `RegistroID` where no FK exists.
 
 ## Contents
 

@@ -13,7 +13,7 @@ Hydrographic basins.
 
 ## Related
 
-[SubBacia](hidro-model-subbasin) · [Rio](hidro-model-river)
+[Rio](hidro-model-river) · [SubBacia](hidro-model-subbasin)
 
 
 [← Hidro Models](hidro-models)
