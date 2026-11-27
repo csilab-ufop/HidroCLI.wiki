@@ -149,7 +149,7 @@ Frozen run configuration, set once by :func:`run` before jobs execute.
 
 #### BULK_SIZE
 
-Minimum jobs or rows accumulated before one bulk write.
+Minimum jobs accumulated before one bulk job insert.
 
 Independent of ``--batch-size`` (which bounds the scheduling page and queue):
 a larger batch means fewer SQLite commits without hydrating more jobs.
@@ -171,6 +171,15 @@ Additional same-run retry passes after the first series scheduling pass.
 #### PROGRESS_INTERVAL
 
 Seconds between progress lines emitted by the writer thread.
+
+<a id="jobs.runner.WRITER_IDLE_TIMEOUT"></a>
+
+
+---
+
+#### WRITER_IDLE_TIMEOUT
+
+Seconds to wait for a result before flushing a partial writer batch.
 
 <a id="jobs.runner.ADAPTIVE_INITIAL"></a>
 
@@ -295,6 +304,18 @@ class QueueData(NamedTuple)
 ```
 
 Interface data expected by the writer thread.
+
+<a id="jobs.runner.WRITE_SIZES"></a>
+
+
+---
+
+#### WRITE_SIZES
+
+Rows buffered per dataset before one writer commit.
+
+Base jobs use 1, so every response is written immediately. Series values keep
+each write near the SQLite throughput knee while bounding the buffer.
 
 <a id="jobs.runner.telemetry_range"></a>
 
@@ -535,6 +556,9 @@ def db_writer(interactive=False) -> None
 
 Single Writer Thread running during an Job.
 Consumes an Queue writen by each worker and write data in batches.
+
+A partial batch is written after ``WRITER_IDLE_TIMEOUT`` seconds without a
+new result, so a throttle pause does not hold data in memory.
 
 When ``interactive`` is true (a live tqdm bar is active), the writer skips
 the throttled heartbeat and final summary, since the bar reports progress.

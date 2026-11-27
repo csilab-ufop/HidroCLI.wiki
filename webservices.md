@@ -20,6 +20,9 @@ def request_token(client_id: str,
 
 Request an token to ANA API and returns it.
 
+A 429 or 5xx response is re-raised immediately so the caller can throttle
+the request pool without retrying the token endpoint.
+
 <a id="webservices.request_job_data"></a>
 
 

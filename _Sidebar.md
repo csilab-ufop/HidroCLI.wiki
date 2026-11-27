@@ -1,6 +1,7 @@
 **Getting started**
 
 - [Home](Home)
+- [Architecture](architecture)
 - [Migration](migration)
 - [Use Cases](Use-Cases)
 
