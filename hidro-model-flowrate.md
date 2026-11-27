@@ -8,7 +8,7 @@ Monthly flow-rate records with daily values and status flags.
 
 | Field | Type | ANA | Key | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `EstacaoCodigo` | `int` | `codigoestacao` | — | Station code identifier of the record. |
+| `EstacaoCodigo` | `int` | `codigoestacao` | FK | Station code identifier of the record. |
 | `NivelConsistencia` | `int` | `Nivel_Consistencia` | — | Indicates the consistency of the record.<br><strong>0</strong> &mdash; Raw.<br><strong>1</strong> &mdash; Consisted. |
 | `Data` | `datetime` | `Data_Hora_Dado` | — | Date of measurements. |
 | `MediaDiaria` | `int` | `Mediadiaria` | — | Indicates whether the measurement is a daily average.<br><strong>0</strong> &mdash; No (instantaneous).<br><strong>1</strong> &mdash; Yes (daily average). |

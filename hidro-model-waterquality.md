@@ -13,7 +13,7 @@ Water-quality measurements. Parameter columns follow the ANA codes; status flags
 | `Data` | `datetime` | `Data_Hora_Dado` | — | Date of measurements. |
 | `NivelConsistencia` | `int` | `Nilvel_ConsistÃªncia` | — | Indicates the consistency of the record.<br><strong>0</strong> &mdash; Raw.<br><strong>1</strong> &mdash; Consisted. |
 | `NumMedicao` | `int` | `Num_Medicao` | — | Water-quality measurement number (1-9999). |
-| `EstacaoCodigo` | `int` | `codigoestacao` | — | Station code identifier of the record. |
+| `EstacaoCodigo` | `int` | `codigoestacao` | FK | Station code identifier of the record. |
 | `Choveu` | `int` | `Choveu` | — | Indicates whether it rained during the measurement.<br><strong>0</strong> &mdash; No.<br><strong>1</strong> &mdash; Yes. |
 | `PosHorizColeta` | `int` | `Posicao_Horizontal_Coleta` | — | Horizontal sampling position.<br><strong>1</strong> &mdash; Right bank.<br><strong>2</strong> &mdash; Centre.<br><strong>3</strong> &mdash; Left bank.<br><strong>4</strong> &mdash; Composite.<br><strong>5</strong> &mdash; Extra.<br><strong>6</strong> &mdash; Undefined.<br><strong>7</strong> &mdash; Surface.<br><strong>8</strong> &mdash; Integrated.<br><strong>9</strong> &mdash; 40%.<br><strong>10</strong> &mdash; 50%. |
 | `PosVertColeta` | `int` | `Posicao_Vertical_Coleta` | — | Vertical sampling position.<br><strong>1</strong> &mdash; Undefined.<br><strong>2</strong> &mdash; Surface.<br><strong>3</strong> &mdash; Integrated.<br><strong>4</strong> &mdash; Bottom.<br><strong>5</strong> &mdash; 20%.<br><strong>6</strong> &mdash; 40%.<br><strong>7</strong> &mdash; 50%.<br><strong>8</strong> &mdash; 60%.<br><strong>9</strong> &mdash; 70%.<br><strong>10</strong> &mdash; 80%. |

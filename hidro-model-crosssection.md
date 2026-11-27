@@ -9,7 +9,7 @@ Cross-section surveys.
 | Field | Type | ANA | Key | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `ANA_RegistroID` | `float` | `Registro_ID` | — | ANA record identifier used as the external business key. |
-| `EstacaoCodigo` | `int` | `codigoestacao` | — | Station code identifier of the record. |
+| `EstacaoCodigo` | `int` | `codigoestacao` | FK | Station code identifier of the record. |
 | `NivelConsistencia` | `int` | `Nivel_Consistencia` | — | Indicates the consistency of the record.<br><strong>0</strong> &mdash; Raw.<br><strong>1</strong> &mdash; Consisted. |
 | `Data` | `datetime` | `Data_Hora_Medicao` | — | Date of measurements. |
 | `NumLevantamento` | `int` | `Num_Levantamento` | — | Cross-section survey number. |

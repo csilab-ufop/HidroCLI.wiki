@@ -20,7 +20,7 @@ Monthly rainfall records with daily totals and status flags.
 | `TotalAnual` | `float` | `Total_Anual` | — | Total rainfall in the year (mm). |
 | `TotalAnualStatus` | `int` | `Total_Anual_Status` | — | Indicate availability, precision and reliability of total year value of rain.<br><strong>0</strong> &mdash; No value.<br><strong>1</strong> &mdash; Real value.<br><strong>2</strong> &mdash; Estimated value.<br><strong>3</strong> &mdash; Doubtful value.<br><strong>4</strong> &mdash; Accumulated value. |
 | `TotalStatus` | `int` | `Total_Status` | — | Indicate availability, precision and reliability of month value of rain.<br><strong>0</strong> &mdash; No value.<br><strong>1</strong> &mdash; Real value.<br><strong>2</strong> &mdash; Estimated value.<br><strong>3</strong> &mdash; Doubtful value.<br><strong>4</strong> &mdash; Accumulated value. |
-| `EstacaoCodigo` | `int` | `codigoestacao` | — | Station code identifier of the record. |
+| `EstacaoCodigo` | `int` | `codigoestacao` | FK | Station code identifier of the record. |
 
 ## Generated columns
 

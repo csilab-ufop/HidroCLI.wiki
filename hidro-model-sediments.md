@@ -24,7 +24,7 @@ Sediment measurements and their corresponding liquid-discharge data.
 | `TemperaturaDaAgua` | `float` | `Temperatura_da_Agua` | — | Temperature of the water in Celsius measured with manual thermometer<br>in contact with water sample in situ. |
 | `Vazao` | `float` | `Vazao_m3_s` | — | Flow of the corresponding liquid discharge measurement (m3/s). |
 | `Velmedia` | `float` | `Vel_Media` | — | Mean velocity of the corresponding liquid discharge measurement (m/s). |
-| `EstacaoCodigo` | `int` | `codigoestacao` | — | Station code identifier of the record. |
+| `EstacaoCodigo` | `int` | `codigoestacao` | FK | Station code identifier of the record. |
 
 ## Related
 

@@ -10,7 +10,7 @@ Granulometric analyses of bed material, bed load, and suspended sediment.
 
 | Field | Type | ANA | Key | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `EstacaoCodigo` | `int` | `codigoestacao` | — | Station code identifier of the record. |
+| `EstacaoCodigo` | `int` | `codigoestacao` | FK | Station code identifier of the record. |
 | `NivelConsistencia` | `int` | `Nivel_Consistencia` | — | Indicates the consistency of the record.<br><strong>0</strong> &mdash; Raw.<br><strong>1</strong> &mdash; Consisted. |
 | `Data` | `datetime` | `Data_Dado` | — | Date of measurements. |
 | `HoraInicial` | `datetime` | `Hora_Inicial` | — | Initial time of the granulometry sampling. |

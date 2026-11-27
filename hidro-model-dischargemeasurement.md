@@ -16,7 +16,7 @@ Liquid-discharge measurement summaries.
 | `Profundidade` | `float` | `Profundidade (m)` | — | Depth of the measurement (m). |
 | `Vazao` | `float` | `Vazao (m3/s)` | — | Measured flow rate (m3/s). |
 | `VelMedia` | `float` | `Vel_Media (m/s)` | — | Mean velocity of the measurement (m/s). |
-| `EstacaoCodigo` | `int` | `codigoestacao` | — | Station code identifier of the record. |
+| `EstacaoCodigo` | `int` | `codigoestacao` | FK | Station code identifier of the record. |
 
 ## Related
 

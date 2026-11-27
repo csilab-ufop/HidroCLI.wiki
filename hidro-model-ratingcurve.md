@@ -24,7 +24,7 @@ Stage-discharge rating curves, equations, and validity periods.
 | `TabelaPassoCota` | `float` | `Tabela_Passo_Cota` | — | Amount to be added incrementally to the minimum stage to obtain<br>the stages from the rating curve table (cm). |
 | `TipoCurva` | `int` | `Tipo_Curva` | — | Indicates whether the curve should be represented by an equation or<br>by a discharge table.<br><strong>1</strong> &mdash; Equation.<br><strong>2</strong> &mdash; Table. |
 | `TipoEquacao` | `int` | `Tipo_Equacao` | — | Indicates the type of equation that represents the curve (in the case that the<br>curve is represented by an equation).<br><strong>1</strong> &mdash; Power.<br><strong>2</strong> &mdash; Linear.<br><strong>3</strong> &mdash; Parabolic.<br><strong>4</strong> &mdash; Cubic. |
-| `EstacaoCodigo` | `int` | `codigoestacao` | — | Station code identifier of the record. |
+| `EstacaoCodigo` | `int` | `codigoestacao` | FK | Station code identifier of the record. |
 
 ## Related
 

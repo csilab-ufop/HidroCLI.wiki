@@ -8,7 +8,7 @@ Telemetric measurements, including sensor, adopted, and displayed values with st
 
 | Field | Type | ANA | Key | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `EstacaoCodigo` | `int` | `codigoestacao` | — | Station code identifier of the record. |
+| `EstacaoCodigo` | `int` | `codigoestacao` | FK | Station code identifier of the record. |
 | `Data_Hora_Medicao` | `datetime` | `Data_Hora_Medicao` | — | Date and time of the measurement. |
 | `Data_Atualizacao` | `datetime` | `Data_Atualizacao` | — | Date and time the measurement was last updated. |
 | `Bateria` | `float` | `Bateria` | — | Battery voltage. |
