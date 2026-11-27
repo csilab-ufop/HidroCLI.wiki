@@ -11,6 +11,7 @@ Municipalities.
 | `Nome` | `str` | `Municipio_Nome` | — | Name of the town. |
 | `Codigo` | `int` | `codigomunicipio` | UQ | Unique identifier of the town on Hidro. |
 | `CodigoIBGE` | `int` | `Municipio_Codigo_IBGE` | — | Identifier of the town based on IBGE. |
+| `EstadoCodigo` | `int` | `Estado_Codigo` | FK | Identifier of the state which the town belongs to. |
 
 ## Related
 

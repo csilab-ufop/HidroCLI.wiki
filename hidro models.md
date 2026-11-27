@@ -21,7 +21,7 @@ erDiagram
     Estacao ||--o{ Telemetria : "references"
     Estacao ||--o{ Vazoes : "references"
     Estado ||--o{ Estacao : "references"
-    Estado ||--o{ Municipio : "contains"
+    Estado ||--o{ Municipio : "references"
     Municipio ||--o{ Estacao : "references"
     PerfilTransversal ||--o{ PerfilTransversalVert : "references"
     QualAgua ||--o{ QualAguaStatus : "references"
@@ -30,7 +30,7 @@ erDiagram
     SubBacia ||--o{ Rio : "references"
 ```
 
-Foreign-key edges come from the SQLAlchemy models. Enforcement is intentionally off; conceptual edges are keyed by `EstacaoCodigo` or `RegistroID` where no FK exists.
+Foreign-key edges come from the SQLAlchemy models. Enforcement is intentionally off.
 
 ## Contents
 
