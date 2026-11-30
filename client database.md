@@ -142,6 +142,29 @@ Build filters for a job table.
 contained in the requested interval, so legacy jobs outside it are not
 queued for the current run.
 
+<a id="database.client.reset_jobs"></a>
+
+
+---
+
+#### reset_jobs
+
+```python
+def reset_jobs(job_name: str,
+               values: dict,
+               statuses=(),
+               stations=(),
+               initial_date=None,
+               final_date=None) -> int
+```
+
+Update selected jobs, ignoring fields the job model does not have.
+
+``statuses`` limits the update to rows with those status values. When it is
+empty every row for the job type is eligible. Zero-valued retry counters
+are skipped only for a retry-only reset, so requeueing invalid jobs still
+clears counters that were already zero.
+
 <a id="database.client.count_job"></a>
 
 
@@ -207,19 +230,6 @@ def insert_jobs(jobs: List[HidroJob]) -> None
 
 Insert a list of Jobs into Client Database.
 
-<a id="database.client.make_series_job"></a>
-
-
----
-
-#### make_series_job
-
-```python
-def make_series_job(station_id, from_date, to_date, status, hidro_table)
-```
-
-Build a series job instance for a station/time window.
-
 <a id="database.client.update_jobs"></a>
 
 
@@ -241,7 +251,10 @@ Updates a list of Jobs.
 #### iter_jobs
 
 ```python
-def iter_jobs(job_name: str, filters: List[elements], chunk_size: int = 1000)
+def iter_jobs(job_name: str,
+              filters: List[elements],
+              chunk_size: int = 1000,
+              recent_first: bool = False)
 ```
 
 Yield jobs in bounded keyset pages.
@@ -250,6 +263,9 @@ Only ``chunk_size`` ORM instances are alive at a time, so scheduling a
 table with millions of rows no longer hydrates the whole queue. Instances
 are detached before the session closes so callers can enqueue and mutate
 them safely.
+
+``recent_first`` orders dated job tables by date descending, with ``ID`` as
+the tiebreaker. Base job tables have no date column and remain in ID order.
 
 <a id="database.client.insert_jobs_bulk"></a>
 
@@ -276,20 +292,4 @@ def update_job_mappings(job_name: str, mappings: List[dict]) -> None
 ```
 
 Update a chunk of job mappings; every mapping needs its primary key.
-
-<a id="database.client.reset_series_job_dates"></a>
-
-
----
-
-#### reset_series_job_dates
-
-```python
-def reset_series_job_dates(job_name: str,
-                           station_ids,
-                           to_date,
-                           chunk_size: int = 1000) -> int
-```
-
-Reset stale yearly series jobs to ``to_date`` with ORM bulk updates.
 

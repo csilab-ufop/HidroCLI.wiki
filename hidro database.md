@@ -75,10 +75,16 @@ Returns registered States in Hidro Database.
 #### get_period
 
 ```python
-def get_period(model_name: str, only_code=False, with_null_end_date=False)
+def get_period(model_name: str,
+               only_code=False,
+               with_null_end_date=False,
+               cutoff=None)
 ```
 
-Returns stations with initial and final periods for an given table in Hidro Database.
+Return stations with initial and final periods for a given table.
+
+``with_null_end_date`` includes periods that are open or whose end is after
+``cutoff`` (default: now), so future inventory ends are treated as active.
 
 <a id="database.hidro.get_telemetry_stations"></a>
 
@@ -96,6 +102,28 @@ Return stations that have an inventory telemetry period.
 Yields ``(Codigo, PeriodoTelemetricaInicio, PeriodoTelemetricaFim)`` rows
 for stations whose start date is known. When ``station_codes`` is given,
 only those codes are returned.
+
+<a id="database.hidro.normalize_periods"></a>
+
+
+---
+
+#### normalize_periods
+
+```python
+def normalize_periods(period_pairs, today=None)
+```
+
+Return valid, merged intervals and the invalid source pairs.
+
+A pair with no start is ignored. Reversed pairs and starts after ``today``
+are returned as invalid. Overlapping or adjacent finite intervals merge;
+finite disjoint intervals stay separate. If any valid pair has no end, all
+valid pairs merge into one open-ended interval starting at the earliest
+start.
+
+Returns ``(intervals, invalid)`` where each interval is ``(start, end)``
+and ``end`` may be ``None``.
 
 <a id="database.hidro.upsert_items"></a>
 

@@ -101,19 +101,6 @@ def expected_keys(name: str)
 
 Return ``(optional_keys, expected_keys)`` for a series job.
 
-<a id="jobs.series_job_names"></a>
-
-
----
-
-#### series_job_names
-
-```python
-def series_job_names()
-```
-
-Return the series job names.
-
 <a id="jobs.selectable_job_names"></a>
 
 
@@ -125,7 +112,7 @@ Return the series job names.
 def selectable_job_names()
 ```
 
-Return every job name accepted by ``--skip-for`` / ``--run-for``.
+Return every job name accepted by ``--skip`` / ``--run``.
 
 <a id="jobs.runner"></a>
 
@@ -162,6 +149,15 @@ a larger batch means fewer SQLite commits without hydrating more jobs.
 #### SERIES_RETRY_DEPTH
 
 Additional same-run retry passes after the first series scheduling pass.
+
+<a id="jobs.runner.BACKFILL_FILTER_DAYS"></a>
+
+
+---
+
+#### BACKFILL_FILTER_DAYS
+
+Windows older than this use the read-date filter for historical backfill.
 
 <a id="jobs.runner.PROGRESS_INTERVAL"></a>
 
@@ -380,6 +376,7 @@ Create/update telemetry jobs, then request the pending or failed ones.
 Stations without any job get a full plan. Existing stations are only
 reconciled when a date window was requested, otherwise only active
 stations receive new tail windows once the latest one is exhausted.
+Invalid inventory periods are skipped while windows are planned.
 
 <a id="jobs.runner.get_token"></a>
 
@@ -505,6 +502,25 @@ outside the requested interval are kept but are not queued for this run
 
 ``bar`` and ``stats`` may be shared with missing-job creation so one Check
 bar reports both created and updated jobs.
+
+<a id="jobs.runner.update_series_job"></a>
+
+
+---
+
+#### update_series_job
+
+```python
+def update_series_job(job_config: JobConfig, station_ids=None) -> None
+```
+
+Reconcile open stations so their windows reach yesterday.
+
+Reconciliation goes through :func:`update_series_job_windows`, which
+splits the remaining time into yearly windows instead of extending one
+window past the API limit. Stations whose periods are all closed are left
+untouched. When ``station_ids`` is given, only those stations are
+reconciled; the caller uses this to skip stations it just created.
 
 <a id="jobs.runner.trigger_job"></a>
 
