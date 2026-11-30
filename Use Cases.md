@@ -3,112 +3,46 @@
 A user can initially obtain only the basic data in order to use the database entries to get specific stations within various contexts. See an example of initial execution:
 
 ```bash
-$ python hidrodb --skip-series-jobs
+$ hidrocli --skip
 Enter API username: *******
 Enter API password: *******
-[INFO]: ====================================
-[INFO]: Creating jobs for Bacia.
-[INFO]: Initiating jobs for Bacia
-[INFO]: No valid token present, requesting.
-[INFO]: Token acquired and cached.
-[INFO]: [WRITER Bacia]: Total processed Data: 9, Total finished Jobs: 1. 
-[INFO]: [WRITER]: Finished jobs for Bacia Total processed Data: 9, Total finished Jobs: 1.
-[INFO]: [WRITER]: Total worker elapsed: 2.0425357818603516, Total writer elapsed: 0.09407389094121754.
-[INFO]: Pending: 0, Failed: 0, Completed: 1
+Bacia:
+Request: 100%|██████████████████████████████████| Jobs 1/1 [00:00/00:00, 1.39 job/s, Workers: 1/1, errors 0]
+Request status: [Pending: 0, Failed: 0, Invalid: 0, Completed: 1, Empty: 0]
+No pending jobs for Bacia.
 
-[INFO]: No pending jobs for Bacia.
-[INFO]: ====================================
+SubBacia:
+Request: 100%|██████████████████████████████████| Jobs 1/1 [00:00/00:00, 2.37 job/s, Workers: 1/1, errors 0]
+Request status: [Pending: 0, Failed: 0, Invalid: 0, Completed: 1, Empty: 0]
+No pending jobs for SubBacia.
 
-[INFO]: ====================================
-[INFO]: Creating jobs for SubBacia.
-[INFO]: Initiating jobs for SubBacia
-[INFO]: [WRITER SubBacia]: Total processed Data: 84, Total finished Jobs: 1. 
-[INFO]: [WRITER]: Finished jobs for SubBacia Total processed Data: 84, Total finished Jobs: 1.
-[INFO]: [WRITER]: Total worker elapsed: 1.7218303680419922, Total writer elapsed: 0.0454633308108896.
-[INFO]: Pending: 0, Failed: 0, Completed: 1
+Entidade:
+Request: 100%|██████████████████████████████████| Jobs 1/1 [00:01/00:01, 0.61 job/s, Workers: 1/1, errors 0]
+Request status: [Pending: 0, Failed: 0, Invalid: 0, Completed: 1, Empty: 0]
+No pending jobs for Entidade.
 
-[INFO]: No pending jobs for SubBacia.
-[INFO]: ====================================
+Municipio:
+Request: 100%|██████████████████████████████████| Jobs 1/1 [00:01/00:01, 1.05 job/s, Workers: 1/1, errors 0]
+Request status: [Pending: 0, Failed: 0, Invalid: 0, Completed: 1, Empty: 0]
+No pending jobs for Municipio.
 
-[INFO]: ====================================
-[INFO]: Creating jobs for Entidade.
-[INFO]: Initiating jobs for Entidade
-[INFO]: [WRITER Entidade]: Total processed Data: 1346, Total finished Jobs: 1. 
-[INFO]: [WRITER Entidade]: Total processed Data: 1346, Total finished Jobs: 1. 
-[INFO]: [WRITER]: Finished jobs for Entidade Total processed Data: 1346, Total finished Jobs: 1.
-[INFO]: [WRITER]: Total worker elapsed: 2.172236442565918, Total writer elapsed: 0.10623302333988249.
-[INFO]: Pending: 0, Failed: 0, Completed: 1
+Rio:
+Request: 100%|██████████████████████████████████| Jobs 1/1 [00:02/00:02, 0.53 job/s, Workers: 1/1, errors 0]
+Request status: [Pending: 0, Failed: 0, Invalid: 0, Completed: 1, Empty: 0]
+No pending jobs for Rio.
 
-[INFO]: No pending jobs for Entidade.
-[INFO]: ====================================
+Estado:
+Request: 100%|██████████████████████████████████| Jobs 1/1 [00:00/00:00, 1.99 job/s, Workers: 1/1, errors 0]
+Request status: [Pending: 0, Failed: 0, Invalid: 0, Completed: 1, Empty: 0]
+No pending jobs for Estado.
 
-[INFO]: ====================================
-[INFO]: Creating jobs for Municipio.
-[INFO]: Initiating jobs for Municipio
-[INFO]: [WRITER Municipio]: Total processed Data: 5714, Total finished Jobs: 1. 
-[INFO]: [WRITER Municipio]: Total processed Data: 5714, Total finished Jobs: 1. 
-[INFO]: [WRITER]: Finished jobs for Municipio Total processed Data: 5714, Total finished Jobs: 1.
-[INFO]: [WRITER]: Total worker elapsed: 2.172177314758301, Total writer elapsed: 0.36168359825387597.
-[INFO]: Pending: 0, Failed: 0, Completed: 1
-
-[INFO]: No pending jobs for Municipio.
-[INFO]: ====================================
-
-[INFO]: ====================================
-[INFO]: Creating jobs for Rio.
-[INFO]: Initiating jobs for Rio
-[INFO]: [WRITER Rio]: Total processed Data: 14121, Total finished Jobs: 1. 
-[INFO]: [WRITER Rio]: Total processed Data: 14121, Total finished Jobs: 1. 
-[INFO]: [WRITER]: Finished jobs for Rio Total processed Data: 14121, Total finished Jobs: 1.
-[INFO]: [WRITER]: Total worker elapsed: 3.350553274154663, Total writer elapsed: 0.8507782021770254.
-[INFO]: Pending: 0, Failed: 0, Completed: 1
-
-[INFO]: No pending jobs for Rio.
-[INFO]: ====================================
-
-[INFO]: ====================================
-[INFO]: Creating jobs for Estado.
-[INFO]: Initiating jobs for Estado
-[INFO]: [WRITER Estado]: Total processed Data: 39, Total finished Jobs: 1. 
-[INFO]: [WRITER]: Finished jobs for Estado Total processed Data: 39, Total finished Jobs: 1.
-[INFO]: [WRITER]: Total worker elapsed: 1.9099388122558594, Total writer elapsed: 0.058666198747232556.
-[INFO]: Pending: 0, Failed: 0, Completed: 1
-
-[INFO]: No pending jobs for Estado.
-[INFO]: ====================================
-
-[INFO]: ====================================
-[INFO]: Creating jobs for Estacao.
-[INFO]: Initiating jobs for Estacao
-[INFO]: [WRITER Estacao]: Total processed Data: 1189, Total finished Jobs: 5. 
-[INFO]: [WRITER Estacao]: Total processed Data: 2276, Total finished Jobs: 7. 
-[INFO]: [WRITER Estacao]: Total processed Data: 3495, Total finished Jobs: 9. 
-[INFO]: [WRITER Estacao]: Total processed Data: 4753, Total finished Jobs: 11. 
-[INFO]: [WRITER Estacao]: Total processed Data: 6285, Total finished Jobs: 13. 
-[INFO]: [WRITER Estacao]: Total processed Data: 7992, Total finished Jobs: 15. 
-[INFO]: [WRITER Estacao]: Total processed Data: 9249, Total finished Jobs: 16. 
-[INFO]: [WRITER Estacao]: Total processed Data: 11812, Total finished Jobs: 18. 
-[INFO]: [WRITER Estacao]: Total processed Data: 13200, Total finished Jobs: 19. 
-[INFO]: [WRITER Estacao]: Total processed Data: 14593, Total finished Jobs: 20. 
-[INFO]: [WRITER Estacao]: Total processed Data: 16400, Total finished Jobs: 21. 
-[INFO]: [WRITER Estacao]: Total processed Data: 18306, Total finished Jobs: 22. 
-[INFO]: [WRITER Estacao]: Total processed Data: 21073, Total finished Jobs: 23. 
-[INFO]: [WRITER Estacao]: Total processed Data: 24074, Total finished Jobs: 24. 
-[INFO]: [WRITER Estacao]: Total processed Data: 27250, Total finished Jobs: 25. 
-[INFO]: [WRITER Estacao]: Total processed Data: 32572, Total finished Jobs: 26. 
-[INFO]: [WRITER Estacao]: Total processed Data: 37918, Total finished Jobs: 27. 
-[INFO]: [WRITER Estacao]: Total processed Data: 37918, Total finished Jobs: 27. 
-[INFO]: [WRITER]: Finished jobs for Estacao Total processed Data: 37918, Total finished Jobs: 27.
-[INFO]: [WRITER]: Total worker elapsed: 532.6351408958435, Total writer elapsed: 23.213562343851663.
-[INFO]: Pending: 0, Failed: 0, Completed: 27
-
-[INFO]: No pending jobs for Estacao.
-[INFO]: ====================================
-
-[INFO]: Skiping series jobs.
+Estacao:
+Request: 100%|██████████████████████████████| Jobs 27/27 [00:42/00:42, 0.45 job/s, Workers: 27/27, errors 0]
+Request status: [Pending: 0, Failed: 0, Invalid: 0, Completed: 27, Empty: 0]
+No pending jobs for Estacao.
 ```
 
-In a few minutes, it was possible to obtain all basic data, as well as all stations in the national territory. If the *--skip-series-jobs* option were not present, the application would continue execution by acquiring time series data for all acquired stations. Since most studies focus on specific regions, it is possible to obtain granularity using the basic data.
+In a few minutes, it was possible to obtain all basic data, as well as all stations in the national territory. If the *--skip* option were not present, the application would continue execution by acquiring time series data for all acquired stations. Since most studies focus on specific regions, it is possible to obtain granularity using the basic data.
 
 ### Aquiring specific data from a region
 
@@ -142,86 +76,35 @@ $ sqlite3 db/hidro.db "SELECT COUNT(*) FROM Estacao WHERE RioCodigo IN (40300000
 Now the user knows that the region of interest holds 92 stations, and now it is possible to aquire the specific data from this region:
 
 ```bash
-$ python hidrodb --run-for Cotas --stations "$(sqlite3 db/hidro.db "FROM Estacao WHERE RioCodigo IN (40300000, 58642000");"
+$ STATIONS=$(sqlite3 db/hidro.db "SELECT Codigo FROM Estacao WHERE RioCodigo IN (40300000, 58642000);" | tr '\n' ' ')
+$ hidrocli --run Cotas --stations $STATIONS
 
-[INFO]: ====================================
-[INFO]: No pending jobs for Bacia.
-[INFO]: ====================================
+Bacia:
+No pending jobs for Bacia.
 
-[INFO]: ====================================
-[INFO]: No pending jobs for SubBacia.
-[INFO]: ====================================
+SubBacia:
+No pending jobs for SubBacia.
 
-[INFO]: ====================================
-[INFO]: No pending jobs for Entidade.
-[INFO]: ====================================
+Entidade:
+No pending jobs for Entidade.
 
-[INFO]: ====================================
-[INFO]: No pending jobs for Municipio.
-[INFO]: ====================================
+Municipio:
+No pending jobs for Municipio.
 
-[INFO]: ====================================
-[INFO]: No pending jobs for Rio.
-[INFO]: ====================================
+Rio:
+No pending jobs for Rio.
 
-[INFO]: ====================================
-[INFO]: No pending jobs for Estado.
-[INFO]: ====================================
+Estado:
+No pending jobs for Estado.
 
-[INFO]: ====================================
-[INFO]: No pending jobs for Estacao.
-[INFO]: ====================================
+Estacao:
+No pending jobs for Estacao.
 
-[INFO]: ====================================
-[INFO]: Skiping job for Chuvas.
-[INFO]: ====================================
-
-[INFO]: ====================================
-[INFO]: Skiping job for ResumoDescarga.
-[INFO]: ====================================
-
-[INFO]: ====================================
-[INFO]: Skiping job for Sedimentos.
-[INFO]: ====================================
-
-[INFO]: ====================================
-[INFO]: Skiping job for Vazoes.
-[INFO]: ====================================
-
-[INFO]: ====================================
-[INFO]: Skiping job for Granulometria.
-[INFO]: ====================================
-
-[INFO]: ====================================
-[INFO]: Skiping job for CurvaDescarga.
-[INFO]: ====================================
-
-[INFO]: ====================================
-[INFO]: Skiping job for QualAgua.
-[INFO]: ====================================
-
-[INFO]: ====================================
-[INFO]: Skiping job for PerfilTransversal.
-[INFO]: ====================================
-
-[INFO]: ====================================
-[INFO]: Creating jobs for Cotas
-[INFO]: Created 17618 jobs for Cotas in 1.48 seconds
-[INFO]: Initiating 116 jobs for Cotas
-[INFO]: [WRITER Cotas]: Total processed Data: 586, Total finished Jobs: 116. 
-[INFO]: [WRITER]: Finished jobs for Cotas Total processed Data: 586, Total finished Jobs: 116.
-[INFO]: [WRITER]: Total worker elapsed: 2920.0324144363403, Total writer elapsed: 12.48312541591713.
-[INFO]: Pending: 17499, Failed: 5, Completed: 111
-
-[INFO]: Initiating 5 jobs for Cotas
-[INFO]: [WRITER Cotas]: Total processed Data: 24, Total finished Jobs: 5. 
-[INFO]: [WRITER]: Finished jobs for Cotas Total processed Data: 24, Total finished Jobs: 5.
-[INFO]: [WRITER]: Total worker elapsed: 48.97978663444519, Total writer elapsed: 8.0868257163811.
-[INFO]: Pending: 17499, Failed: 0, Completed: 116
-
-[INFO]: No pending jobs for Cotas.
-[INFO]: ====================================
-
+Cotas:
+[WARNING 2026-11-30 12:12:20]: No period data for stations [40537000, 40701000, 40701500, 40710001, 40720001, 40720003, 40740050, 40740070, 40740400, 40740420, 40740500, 40740550, 40740600, 40740610, 40740650, 40740700, 40740750, 40740760, 40740770, 40740780, 40740800, 40740900, 40741000, 40750000, 40750050, 40787000, 40791000, 40797000, 40797500, 40800006, 40800007, 40800010, 40800020, 40800030, 40800040, 40800050, 40800100, 40800150, 40800300, 40800305, 40800310, 40800315, 40800320, 40800400, 40850010, 40850090, 40850100, 40865410, 40865420, 40865430, 40865440, 40865460, 40865470, 40866100, 40866120, 40867000] in Cotas.
+Check: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| Windows 36/36 [00:00/00:00, 0.00 window/s, jobs created: 891, jobs updated: 0]
+Request: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| Jobs 891/891 [01:43/01:43, 4.23 job/s, Workers: 10/10, errors 0]
+Request status: [Pending: 0, Failed: 0, Invalid: 0, Completed: 503, Empty: 388]
 ```
 
 After some minutes, the user aquired all stage data of the stations within the area of interest, and now he can analyse and work it in whatever way is necessarie for the research. There is an [example](https://github.com/ctxmc/hidrodb/blob/main/examples/paraopeba.py) using plotfy as well:
