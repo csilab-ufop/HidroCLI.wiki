@@ -626,6 +626,15 @@ instead.
 runs use an adaptive in-flight limiter so the API is not bursted; cache-only
 phases keep their fixed thread count and skip the limiter.
 
+<a id="jobs.runner.HTTP_ERROR_BODY_LIMIT"></a>
+
+
+---
+
+#### HTTP_ERROR_BODY_LIMIT
+
+Maximum response-body characters printed for an unhandled HTTP error.
+
 <a id="jobs.runner.handle_job_request"></a>
 
 
