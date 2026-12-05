@@ -76,7 +76,7 @@ $ sqlite3 db/hidro.db "SELECT COUNT(*) FROM Estacao WHERE RioCodigo IN (40300000
 Now the user knows that the region of interest holds 92 stations, and now it is possible to aquire the specific data from this region:
 
 ```bash
-$ STATIONS=$(sqlite3 db/hidro.db "SELECT Codigo FROM Estacao WHERE RioCodigo IN (40300000, 58642000);" | tr '\n' ' ')
+$ STATIONS=$(sqlite3 db/hidro.db "SELECT Codigo FROM Estacao WHERE RioCodigo IN (40300000, 5m8642000);" | tr '\n' ' ')
 $ hidrocli --run Cotas --stations $STATIONS
 
 Bacia:

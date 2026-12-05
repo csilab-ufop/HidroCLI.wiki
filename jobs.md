@@ -204,6 +204,79 @@ Successful requests before the additive limit grows by one, after a throttle.
 
 Base pause (seconds) after the API asks us to slow down.
 
+<a id="jobs.runner.SHUTDOWN_GRACE_SECONDS"></a>
+
+
+---
+
+#### SHUTDOWN_GRACE_SECONDS
+
+Maximum time a first signal may spend draining and flushing.
+
+<a id="jobs.runner.SHUTDOWN_HARD_MARGIN"></a>
+
+
+---
+
+#### SHUTDOWN_HARD_MARGIN
+
+Extra seconds before the watchdog force-exits a blocked shutdown.
+
+<a id="jobs.runner.install_signal_handlers"></a>
+
+
+---
+
+#### install_signal_handlers
+
+```python
+def install_signal_handlers() -> None
+```
+
+Install termination handlers for the main thread.
+
+The handler sets the stop event, starts the watchdog, and leaves the
+bounded drain and writer flush to the request loop.
+
+<a id="jobs.runner.restore_signal_handlers"></a>
+
+
+---
+
+#### restore_signal_handlers
+
+```python
+def restore_signal_handlers() -> None
+```
+
+Restore handlers saved by :func:`install_signal_handlers`.
+
+<a id="jobs.runner.shutdown_requested"></a>
+
+
+---
+
+#### shutdown_requested
+
+```python
+def shutdown_requested() -> bool
+```
+
+Return True when a handled termination signal was received.
+
+<a id="jobs.runner.shutdown_exit_code"></a>
+
+
+---
+
+#### shutdown_exit_code
+
+```python
+def shutdown_exit_code() -> int
+```
+
+Return a nonzero code only when the shutdown was incomplete.
+
 
 ---
 
@@ -443,6 +516,9 @@ def trigger_jobs(job_config: JobConfig, retry_depth: int = 0) -> None
 
 Trigger pending and failed jobs, optionally retrying within the run.
 
+In ``--read-json`` mode this splits into a cache-only pass followed by a
+limiter-controlled API pass for the remaining misses.
+
 <a id="jobs.runner.create_series_jobs"></a>
 
 
@@ -530,10 +606,15 @@ reconciled; the caller uses this to skip stations it just created.
 #### trigger_job
 
 ```python
-def trigger_job(job_config: JobConfig, filters, total: int) -> None
+def trigger_job(job_config: JobConfig,
+                filters,
+                total: int,
+                read_json: Optional[bool] = None,
+                allow_api_fallback: bool = True,
+                label: str = "Request") -> None
 ```
 
-Request every pending or failed job of one JobConfig.
+Request every job matching ``filters`` for one JobConfig.
 
 Jobs are streamed in pages and only a bounded number of futures is kept in
 flight. The queue is bounded so slow writes apply backpressure to workers.
@@ -541,7 +622,9 @@ A tqdm bar reports jobs completed against ``total`` on a terminal; when
 output is redirected the writer's throttled heartbeat lines report progress
 instead.
 
-Network runs use an adaptive in-flight limiter so the API is not bursted.
+``read_json`` overrides :attr:`CONFIG.READ_JSON` for this phase. Network
+runs use an adaptive in-flight limiter so the API is not bursted; cache-only
+phases keep their fixed thread count and skip the limiter.
 
 <a id="jobs.runner.handle_job_request"></a>
 
@@ -551,13 +634,20 @@ Network runs use an adaptive in-flight limiter so the API is not bursted.
 #### handle_job_request
 
 ```python
-def handle_job_request(job: HidroJob, job_config: JobConfig) -> None
+def handle_job_request(job: HidroJob,
+                       job_config: JobConfig,
+                       read_json: Optional[bool] = None,
+                       allow_api_fallback: bool = True) -> None
 ```
 
 Request one job, validate it and enqueue the result.
 
 Skips the write for unauthorized or transient request errors, leaving the
 job PENDING so a later run retries it.
+
+A cache-only phase passes ``allow_api_fallback=False``: a cache miss raises
+:class:`CacheMiss`, which leaves the job PENDING without counting an API
+error so a later limiter-controlled pass can request it.
 
 <a id="jobs.runner.db_writer"></a>
 

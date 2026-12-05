@@ -19,6 +19,7 @@ Maximum mapping rows written by one SQLite upsert statement.
 #### count_client
 
 ```python
+@retry_on_lock
 def count_client(model: ClientBase)
 ```
 
@@ -32,6 +33,7 @@ Counts a given Model in Client Database.
 #### insert_credentials
 
 ```python
+@retry_on_lock
 def insert_credentials(user_id, password)
 ```
 
@@ -45,6 +47,7 @@ Insert an Credentials model entrie in Client Database.
 #### get_credentials
 
 ```python
+@retry_on_lock
 def get_credentials() -> Credentials
 ```
 
@@ -58,6 +61,7 @@ Gets the first registered Credential on Client Database and returns it.
 #### get_token_model
 
 ```python
+@retry_on_lock
 def get_token_model() -> Token
 ```
 
@@ -71,6 +75,7 @@ Returns the first found Token on Client Database
 #### add_token
 
 ```python
+@retry_on_lock
 def add_token(client_id, token, expires)
 ```
 
@@ -84,6 +89,7 @@ Add an Token to Client Database
 #### update_token
 
 ```python
+@retry_on_lock
 def update_token(RegistroID, new_token, new_expires)
 ```
 
@@ -97,6 +103,7 @@ Updates an Token on Client Database
 #### upsert_job_records
 
 ```python
+@retry_on_lock
 def upsert_job_records(records: List[dict]) -> int
 ```
 
@@ -150,6 +157,7 @@ queued for the current run.
 #### reset_jobs
 
 ```python
+@retry_on_lock
 def reset_jobs(job_name: str,
                values: dict,
                statuses=(),
@@ -173,6 +181,7 @@ clears counters that were already zero.
 #### count_job
 
 ```python
+@retry_on_lock
 def count_job(job_name: str, filters: List[elements]) -> int
 ```
 
@@ -186,6 +195,7 @@ Counts jobs registered in Client Database.
 #### get_station_ids
 
 ```python
+@retry_on_lock
 def get_station_ids(job_name: str, stations=()) -> set
 ```
 
@@ -199,6 +209,7 @@ Return the station IDs that already have a job for ``job_name``.
 #### get_telemetry_job_keys
 
 ```python
+@retry_on_lock
 def get_telemetry_job_keys(job_name: str, station_ids)
 ```
 
@@ -212,6 +223,7 @@ Return ``{(StationID, date): (ID, Range)}`` for the given stations.
 #### get_telemetry_job_bounds
 
 ```python
+@retry_on_lock
 def get_telemetry_job_bounds(job_name: str, station_ids)
 ```
 
@@ -238,6 +250,7 @@ Insert a list of Jobs into Client Database.
 #### update_jobs
 
 ```python
+@retry_on_lock
 def update_jobs(jobs: List[HidroJob], job_name: str) -> None
 ```
 
@@ -288,6 +301,7 @@ Insert jobs with ORM bulk mappings, bypassing the identity map.
 #### update_job_mappings
 
 ```python
+@retry_on_lock
 def update_job_mappings(job_name: str, mappings: List[dict]) -> None
 ```
 

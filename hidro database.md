@@ -62,6 +62,7 @@ Build a vertical cross-section row linked to its parent section.
 #### get_states
 
 ```python
+@retry_on_lock
 def get_states() -> State
 ```
 
@@ -75,6 +76,7 @@ Returns registered States in Hidro Database.
 #### get_period
 
 ```python
+@retry_on_lock
 def get_period(model_name: str,
                only_code=False,
                with_null_end_date=False,
@@ -94,6 +96,7 @@ Return stations with initial and final periods for a given table.
 #### get_telemetry_stations
 
 ```python
+@retry_on_lock
 def get_telemetry_stations(station_codes=None)
 ```
 
@@ -133,6 +136,7 @@ and ``end`` may be ``None``.
 #### upsert_items
 
 ```python
+@retry_on_lock
 def upsert_items(job_name: str, items) -> int
 ```
 
@@ -149,6 +153,7 @@ with a Core executemany. Returns the number of new rows inserted.
 #### get_registro_ids
 
 ```python
+@retry_on_lock
 def get_registro_ids(job_name: str, items)
 ```
 
@@ -165,6 +170,7 @@ that could not be matched.
 #### get_qual_agua_ids
 
 ```python
+@retry_on_lock
 def get_qual_agua_ids(items)
 ```
 
