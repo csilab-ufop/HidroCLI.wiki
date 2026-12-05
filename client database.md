@@ -1,22 +1,16 @@
 <a id="database.client"></a>
 
-# Client Database
+# database.client
 
 <a id="database.client.JOB_RECORD_CHUNK"></a>
 
-
----
-
-#### JOB_RECORD_CHUNK
+#### JOB\_RECORD\_CHUNK
 
 Maximum mapping rows written by one SQLite upsert statement.
 
 <a id="database.client.count_client"></a>
 
-
----
-
-#### count_client
+#### count\_client
 
 ```python
 @retry_on_lock
@@ -27,10 +21,7 @@ Counts a given Model in Client Database.
 
 <a id="database.client.insert_credentials"></a>
 
-
----
-
-#### insert_credentials
+#### insert\_credentials
 
 ```python
 @retry_on_lock
@@ -41,10 +32,7 @@ Insert an Credentials model entrie in Client Database.
 
 <a id="database.client.get_credentials"></a>
 
-
----
-
-#### get_credentials
+#### get\_credentials
 
 ```python
 @retry_on_lock
@@ -55,10 +43,7 @@ Gets the first registered Credential on Client Database and returns it.
 
 <a id="database.client.get_token_model"></a>
 
-
----
-
-#### get_token_model
+#### get\_token\_model
 
 ```python
 @retry_on_lock
@@ -69,10 +54,7 @@ Returns the first found Token on Client Database
 
 <a id="database.client.add_token"></a>
 
-
----
-
-#### add_token
+#### add\_token
 
 ```python
 @retry_on_lock
@@ -83,10 +65,7 @@ Add an Token to Client Database
 
 <a id="database.client.update_token"></a>
 
-
----
-
-#### update_token
+#### update\_token
 
 ```python
 @retry_on_lock
@@ -97,10 +76,7 @@ Updates an Token on Client Database
 
 <a id="database.client.upsert_job_records"></a>
 
-
----
-
-#### upsert_job_records
+#### upsert\_job\_records
 
 ```python
 @retry_on_lock
@@ -115,10 +91,7 @@ Records without a job identifier or data identifier are ignored.
 
 <a id="database.client.get_job_model"></a>
 
-
----
-
-#### get_job_model
+#### get\_job\_model
 
 ```python
 def get_job_model(name: str)
@@ -128,10 +101,7 @@ Return the Client job-queue model for a job name (from the registry).
 
 <a id="database.client.create_job_filters"></a>
 
-
----
-
-#### create_job_filters
+#### create\_job\_filters
 
 ```python
 def create_job_filters(job_name: str,
@@ -151,10 +121,7 @@ queued for the current run.
 
 <a id="database.client.reset_jobs"></a>
 
-
----
-
-#### reset_jobs
+#### reset\_jobs
 
 ```python
 @retry_on_lock
@@ -175,10 +142,7 @@ clears counters that were already zero.
 
 <a id="database.client.count_job"></a>
 
-
----
-
-#### count_job
+#### count\_job
 
 ```python
 @retry_on_lock
@@ -189,10 +153,7 @@ Counts jobs registered in Client Database.
 
 <a id="database.client.get_station_ids"></a>
 
-
----
-
-#### get_station_ids
+#### get\_station\_ids
 
 ```python
 @retry_on_lock
@@ -203,10 +164,7 @@ Return the station IDs that already have a job for ``job_name``.
 
 <a id="database.client.get_telemetry_job_keys"></a>
 
-
----
-
-#### get_telemetry_job_keys
+#### get\_telemetry\_job\_keys
 
 ```python
 @retry_on_lock
@@ -217,10 +175,7 @@ Return ``{(StationID, date): (ID, Range)}`` for the given stations.
 
 <a id="database.client.get_telemetry_job_bounds"></a>
 
-
----
-
-#### get_telemetry_job_bounds
+#### get\_telemetry\_job\_bounds
 
 ```python
 @retry_on_lock
@@ -231,10 +186,7 @@ Return ``{StationID: latest Date}`` for the given telemetry stations.
 
 <a id="database.client.insert_jobs"></a>
 
-
----
-
-#### insert_jobs
+#### insert\_jobs
 
 ```python
 def insert_jobs(jobs: List[HidroJob]) -> None
@@ -244,10 +196,7 @@ Insert a list of Jobs into Client Database.
 
 <a id="database.client.update_jobs"></a>
 
-
----
-
-#### update_jobs
+#### update\_jobs
 
 ```python
 @retry_on_lock
@@ -258,10 +207,7 @@ Updates a list of Jobs.
 
 <a id="database.client.iter_jobs"></a>
 
-
----
-
-#### iter_jobs
+#### iter\_jobs
 
 ```python
 def iter_jobs(job_name: str,
@@ -282,10 +228,7 @@ the tiebreaker. Base job tables have no date column and remain in ID order.
 
 <a id="database.client.insert_jobs_bulk"></a>
 
-
----
-
-#### insert_jobs_bulk
+#### insert\_jobs\_bulk
 
 ```python
 def insert_jobs_bulk(jobs: List[HidroJob]) -> None
@@ -295,10 +238,7 @@ Insert jobs with ORM bulk mappings, bypassing the identity map.
 
 <a id="database.client.update_job_mappings"></a>
 
-
----
-
-#### update_job_mappings
+#### update\_job\_mappings
 
 ```python
 @retry_on_lock

@@ -1,11 +1,8 @@
 <a id="webservices"></a>
 
-# WebServices
+# webservices
 
 Provides request functionalities to ANA HidroWebservices API
-
-
----
 
 <a id="webservices.CacheMiss"></a>
 
@@ -19,10 +16,7 @@ Raised when a cached payload is missing and API fallback is disabled.
 
 <a id="webservices.request_token"></a>
 
-
----
-
-#### request_token
+#### request\_token
 
 ```python
 def request_token(client_id: str,
@@ -38,10 +32,7 @@ the request pool without retrying the token endpoint.
 
 <a id="webservices.request_job_data"></a>
 
-
----
-
-#### request_job_data
+#### request\_job\_data
 
 ```python
 def request_job_data(job_name: str,
