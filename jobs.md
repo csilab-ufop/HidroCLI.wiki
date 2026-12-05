@@ -1,6 +1,6 @@
 <a id="jobs"></a>
 
-# jobs
+# Jobs
 
 HidroCLI job registry: the single source of job-level metadata.
 
@@ -8,6 +8,9 @@ Each entry describes the job kind, how repeated payload items are collapsed
 (``dedup``), the date field used to filter a window, and the series validation
 spec. The ORM side (model, job-queue model, upsert identity, station period) is
 provided by ``hidrocli.database``; ``jobs`` only receives it.
+
+
+---
 
 <a id="jobs.DedupMode"></a>
 
@@ -21,11 +24,17 @@ Strategy used to compute a deduplication key.
 
 <a id="jobs.DedupMode.TUPLE"></a>
 
+
+---
+
 #### TUPLE
 
 hash the values of ``keys``, coercing any named in ``stringify`` to ``str`` first.
 
 <a id="jobs.DedupMode.WHOLE"></a>
+
+
+---
 
 #### WHOLE
 
@@ -33,9 +42,15 @@ hash the entire item (ignoring private ``_`` keys).
 
 <a id="jobs.DedupMode.SINGLE"></a>
 
+
+---
+
 #### SINGLE
 
 hash ``keys[0]``, skipping items where it is missing.
+
+
+---
 
 <a id="jobs.Dedup"></a>
 
@@ -49,7 +64,10 @@ How repeated payload items are collapsed before writing.
 
 <a id="jobs.get_date_key"></a>
 
-#### get\_date\_key
+
+---
+
+#### get_date_key
 
 ```python
 def get_date_key(name: str)
@@ -59,7 +77,10 @@ Return the date attribute for a job (``None`` when it has no date).
 
 <a id="jobs.get_dedup"></a>
 
-#### get\_dedup
+
+---
+
+#### get_dedup
 
 ```python
 def get_dedup(name: str)
@@ -69,7 +90,10 @@ Return the deduplication spec for a series job.
 
 <a id="jobs.expected_keys"></a>
 
-#### expected\_keys
+
+---
+
+#### expected_keys
 
 ```python
 def expected_keys(name: str)
@@ -79,7 +103,10 @@ Return ``(optional_keys, expected_keys)`` for a series job.
 
 <a id="jobs.selectable_job_names"></a>
 
-#### selectable\_job\_names
+
+---
+
+#### selectable_job_names
 
 ```python
 def selectable_job_names()
@@ -95,13 +122,19 @@ Provides routines to request and sync data on database.
 
 <a id="jobs.runner.CONFIG"></a>
 
+
+---
+
 #### CONFIG
 
 Frozen run configuration, set once by :func:`run` before jobs execute.
 
 <a id="jobs.runner.BULK_SIZE"></a>
 
-#### BULK\_SIZE
+
+---
+
+#### BULK_SIZE
 
 Minimum jobs accumulated before one bulk job insert.
 
@@ -110,61 +143,91 @@ a larger batch means fewer SQLite commits without hydrating more jobs.
 
 <a id="jobs.runner.SERIES_RETRY_DEPTH"></a>
 
-#### SERIES\_RETRY\_DEPTH
+
+---
+
+#### SERIES_RETRY_DEPTH
 
 Additional same-run retry passes after the first series scheduling pass.
 
 <a id="jobs.runner.BACKFILL_FILTER_DAYS"></a>
 
-#### BACKFILL\_FILTER\_DAYS
+
+---
+
+#### BACKFILL_FILTER_DAYS
 
 Windows older than this use the read-date filter for historical backfill.
 
 <a id="jobs.runner.PROGRESS_INTERVAL"></a>
 
-#### PROGRESS\_INTERVAL
+
+---
+
+#### PROGRESS_INTERVAL
 
 Seconds between progress lines emitted by the writer thread.
 
 <a id="jobs.runner.WRITER_IDLE_TIMEOUT"></a>
 
-#### WRITER\_IDLE\_TIMEOUT
+
+---
+
+#### WRITER_IDLE_TIMEOUT
 
 Seconds to wait for a result before flushing a partial writer batch.
 
 <a id="jobs.runner.ADAPTIVE_INITIAL"></a>
 
-#### ADAPTIVE\_INITIAL
+
+---
+
+#### ADAPTIVE_INITIAL
 
 Initial in-flight request limit for adaptive concurrency.
 
 <a id="jobs.runner.ADAPTIVE_INCREASE_AFTER"></a>
 
-#### ADAPTIVE\_INCREASE\_AFTER
+
+---
+
+#### ADAPTIVE_INCREASE_AFTER
 
 Successful requests before the additive limit grows by one, after a throttle.
 
 <a id="jobs.runner.ADAPTIVE_PAUSE"></a>
 
-#### ADAPTIVE\_PAUSE
+
+---
+
+#### ADAPTIVE_PAUSE
 
 Base pause (seconds) after the API asks us to slow down.
 
 <a id="jobs.runner.SHUTDOWN_GRACE_SECONDS"></a>
 
-#### SHUTDOWN\_GRACE\_SECONDS
+
+---
+
+#### SHUTDOWN_GRACE_SECONDS
 
 Maximum time a first signal may spend draining and flushing.
 
 <a id="jobs.runner.SHUTDOWN_HARD_MARGIN"></a>
 
-#### SHUTDOWN\_HARD\_MARGIN
+
+---
+
+#### SHUTDOWN_HARD_MARGIN
 
 Extra seconds before the watchdog force-exits a blocked shutdown.
 
 <a id="jobs.runner.install_signal_handlers"></a>
 
-#### install\_signal\_handlers
+
+---
+
+#### install_signal_handlers
 
 ```python
 def install_signal_handlers() -> None
@@ -177,7 +240,10 @@ bounded drain and writer flush to the request loop.
 
 <a id="jobs.runner.restore_signal_handlers"></a>
 
-#### restore\_signal\_handlers
+
+---
+
+#### restore_signal_handlers
 
 ```python
 def restore_signal_handlers() -> None
@@ -187,7 +253,10 @@ Restore handlers saved by :func:`install_signal_handlers`.
 
 <a id="jobs.runner.shutdown_requested"></a>
 
-#### shutdown\_requested
+
+---
+
+#### shutdown_requested
 
 ```python
 def shutdown_requested() -> bool
@@ -197,7 +266,10 @@ Return True when a handled termination signal was received.
 
 <a id="jobs.runner.shutdown_exit_code"></a>
 
-#### shutdown\_exit\_code
+
+---
+
+#### shutdown_exit_code
 
 ```python
 def shutdown_exit_code() -> int
@@ -205,9 +277,12 @@ def shutdown_exit_code() -> int
 
 Return a nonzero code only when the shutdown was incomplete.
 
+
+---
+
 <a id="jobs.runner._AdaptiveLimiter"></a>
 
-## \_AdaptiveLimiter Objects
+## _AdaptiveLimiter Objects
 
 ```python
 class _AdaptiveLimiter()
@@ -223,6 +298,9 @@ cap while still reaching the server's capacity quickly.
 
 <a id="jobs.runner._AdaptiveLimiter.acquire"></a>
 
+
+---
+
 #### acquire
 
 ```python
@@ -232,6 +310,9 @@ def acquire() -> None
 Block until an in-flight slot is available.
 
 <a id="jobs.runner._AdaptiveLimiter.release"></a>
+
+
+---
 
 #### release
 
@@ -243,6 +324,9 @@ Return an in-flight slot.
 
 <a id="jobs.runner._AdaptiveLimiter.success"></a>
 
+
+---
+
 #### success
 
 ```python
@@ -253,6 +337,9 @@ Record a successful request and grow the limit.
 
 <a id="jobs.runner._AdaptiveLimiter.throttled"></a>
 
+
+---
+
 #### throttled
 
 ```python
@@ -260,6 +347,9 @@ def throttled() -> None
 ```
 
 Halve the limit and pause briefly after a throttle response.
+
+
+---
 
 <a id="jobs.runner.JobConfig"></a>
 
@@ -270,6 +360,9 @@ class JobConfig()
 ```
 
 Job name groups and status.
+
+
+---
 
 <a id="jobs.runner.QueueData"></a>
 
@@ -283,7 +376,10 @@ Interface data expected by the writer thread.
 
 <a id="jobs.runner.WRITE_SIZES"></a>
 
-#### WRITE\_SIZES
+
+---
+
+#### WRITE_SIZES
 
 Rows buffered per dataset before one writer commit.
 
@@ -292,7 +388,10 @@ each write near the SQLite throughput knee while bounding the buffer.
 
 <a id="jobs.runner.telemetry_range"></a>
 
-#### telemetry\_range
+
+---
+
+#### telemetry_range
 
 ```python
 def telemetry_range(remaining: timedelta) -> str
@@ -302,7 +401,10 @@ Return the smallest range token that covers ``remaining``.
 
 <a id="jobs.runner.telemetry_windows"></a>
 
-#### telemetry\_windows
+
+---
+
+#### telemetry_windows
 
 ```python
 def telemetry_windows(start, end, active=False)
@@ -317,7 +419,10 @@ tail, because Data de Busca is date-only.
 
 <a id="jobs.runner.create_telemetry_jobs"></a>
 
-#### create\_telemetry\_jobs
+
+---
+
+#### create_telemetry_jobs
 
 ```python
 def create_telemetry_jobs(stations, job_config, today=None) -> None
@@ -330,7 +435,10 @@ batches, so the same ``(StationID, Date)`` window cannot be inserted twice.
 
 <a id="jobs.runner.check_telemetry_job"></a>
 
-#### check\_telemetry\_job
+
+---
+
+#### check_telemetry_job
 
 ```python
 def check_telemetry_job(job_config: JobConfig) -> None
@@ -345,7 +453,10 @@ Invalid inventory periods are skipped while windows are planned.
 
 <a id="jobs.runner.get_token"></a>
 
-#### get\_token
+
+---
+
+#### get_token
 
 ```python
 def get_token() -> Token.Token
@@ -359,7 +470,10 @@ Valid token for requesition
 
 <a id="jobs.runner.check_base_job"></a>
 
-#### check\_base\_job
+
+---
+
+#### check_base_job
 
 ```python
 def check_base_job(job_config: JobConfig.Base) -> None
@@ -377,7 +491,10 @@ Nothing.
 
 <a id="jobs.runner.check_series_job"></a>
 
-#### check\_series\_job
+
+---
+
+#### check_series_job
 
 ```python
 def check_series_job(job_config: JobConfig) -> None
@@ -388,7 +505,10 @@ Create missing station jobs and start pending jobs requisition.
 
 <a id="jobs.runner.trigger_jobs"></a>
 
-#### trigger\_jobs
+
+---
+
+#### trigger_jobs
 
 ```python
 def trigger_jobs(job_config: JobConfig, retry_depth: int = 0) -> None
@@ -401,7 +521,10 @@ limiter-controlled API pass for the remaining misses.
 
 <a id="jobs.runner.create_series_jobs"></a>
 
-#### create\_series\_jobs
+
+---
+
+#### create_series_jobs
 
 ```python
 def create_series_jobs(stations_data: List,
@@ -419,7 +542,10 @@ so one Check bar reports both created and updated jobs.
 
 <a id="jobs.runner.process_period"></a>
 
-#### process\_period
+
+---
+
+#### process_period
 
 ```python
 def process_period(station_code, start_date, end_date, job_config)
@@ -430,7 +556,10 @@ Preprocess all years from "Start Date" to "End Date" that will become a job requ
 
 <a id="jobs.runner.update_series_job_windows"></a>
 
-#### update\_series\_job\_windows
+
+---
+
+#### update_series_job_windows
 
 ```python
 def update_series_job_windows(job_config: JobConfig,
@@ -452,7 +581,10 @@ bar reports both created and updated jobs.
 
 <a id="jobs.runner.update_series_job"></a>
 
-#### update\_series\_job
+
+---
+
+#### update_series_job
 
 ```python
 def update_series_job(job_config: JobConfig, station_ids=None) -> None
@@ -468,7 +600,10 @@ reconciled; the caller uses this to skip stations it just created.
 
 <a id="jobs.runner.trigger_job"></a>
 
-#### trigger\_job
+
+---
+
+#### trigger_job
 
 ```python
 def trigger_job(job_config: JobConfig,
@@ -493,7 +628,10 @@ phases keep their fixed thread count and skip the limiter.
 
 <a id="jobs.runner.handle_job_request"></a>
 
-#### handle\_job\_request
+
+---
+
+#### handle_job_request
 
 ```python
 def handle_job_request(job: HidroJob,
@@ -513,7 +651,10 @@ error so a later limiter-controlled pass can request it.
 
 <a id="jobs.runner.db_writer"></a>
 
-#### db\_writer
+
+---
+
+#### db_writer
 
 ```python
 def db_writer(interactive=False) -> None
@@ -531,7 +672,10 @@ Otherwise (output is redirected) it emits those lines.
 
 <a id="jobs.runner.write_data"></a>
 
-#### write\_data
+
+---
+
+#### write_data
 
 ```python
 def write_data(job_config: JobConfig, jobs: List[HidroJob], items) -> float
@@ -541,7 +685,10 @@ Insert data into DB and update the jobs as well.
 
 <a id="jobs.runner.validate_series_items"></a>
 
-#### validate\_series\_items
+
+---
+
+#### validate_series_items
 
 ```python
 def validate_series_items(job, job_config: JobConfig, items)
@@ -551,7 +698,10 @@ Validate if returned data by the API has the expected keys.
 
 <a id="jobs.runner.validate_series_items_date"></a>
 
-#### validate\_series\_items\_date
+
+---
+
+#### validate_series_items_date
 
 ```python
 def validate_series_items_date(job, job_config: JobConfig, items)
@@ -561,7 +711,10 @@ Validate if returned data by the API has the expected date interval.
 
 <a id="jobs.runner.filter_repeated_series_items"></a>
 
-#### filter\_repeated\_series\_items
+
+---
+
+#### filter_repeated_series_items
 
 ```python
 def filter_repeated_series_items(job_config: JobConfig, items)
@@ -570,6 +723,9 @@ def filter_repeated_series_items(job_config: JobConfig, items)
 Filter repeated items before writing on database.
 
 <a id="jobs.runner.run"></a>
+
+
+---
 
 #### run
 

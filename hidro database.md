@@ -1,10 +1,13 @@
 <a id="database.hidro"></a>
 
-# database.hidro
+# Hidro Database
 
 <a id="database.hidro.coerce_value"></a>
 
-#### coerce\_value
+
+---
+
+#### coerce_value
 
 ```python
 def coerce_value(value)
@@ -14,7 +17,10 @@ Best-effort JSON/date coercion for a raw ANA value.
 
 <a id="database.hidro.normalize_items"></a>
 
-#### normalize\_items
+
+---
+
+#### normalize_items
 
 ```python
 def normalize_items(job_name, items)
@@ -24,7 +30,10 @@ Rename ANA keys to model attributes and coerce types in one pass.
 
 <a id="database.hidro.insert_hidro"></a>
 
-#### insert\_hidro
+
+---
+
+#### insert_hidro
 
 ```python
 def insert_hidro(collection: List[HidroBase], expire=True) -> List[HidroBase]
@@ -34,7 +43,10 @@ Insert a list of Hidro ORM Model into Hidro Database
 
 <a id="database.hidro.make_vertical_cross_section"></a>
 
-#### make\_vertical\_cross\_section
+
+---
+
+#### make_vertical_cross_section
 
 ```python
 def make_vertical_cross_section(item: dict, parent_id: int)
@@ -44,7 +56,10 @@ Build a vertical cross-section row linked to its parent section.
 
 <a id="database.hidro.get_states"></a>
 
-#### get\_states
+
+---
+
+#### get_states
 
 ```python
 @retry_on_lock
@@ -55,7 +70,10 @@ Returns registered States in Hidro Database.
 
 <a id="database.hidro.get_period"></a>
 
-#### get\_period
+
+---
+
+#### get_period
 
 ```python
 @retry_on_lock
@@ -72,7 +90,10 @@ Return stations with initial and final periods for a given table.
 
 <a id="database.hidro.get_telemetry_stations"></a>
 
-#### get\_telemetry\_stations
+
+---
+
+#### get_telemetry_stations
 
 ```python
 @retry_on_lock
@@ -87,7 +108,10 @@ only those codes are returned.
 
 <a id="database.hidro.normalize_periods"></a>
 
-#### normalize\_periods
+
+---
+
+#### normalize_periods
 
 ```python
 def normalize_periods(period_pairs, today=None)
@@ -106,7 +130,10 @@ and ``end`` may be ``None``.
 
 <a id="database.hidro.upsert_items"></a>
 
-#### upsert\_items
+
+---
+
+#### upsert_items
 
 ```python
 @retry_on_lock
@@ -120,7 +147,10 @@ with a Core executemany. Returns the number of new rows inserted.
 
 <a id="database.hidro.get_registro_ids"></a>
 
-#### get\_registro\_ids
+
+---
+
+#### get_registro_ids
 
 ```python
 @retry_on_lock
@@ -134,7 +164,10 @@ that could not be matched.
 
 <a id="database.hidro.get_qual_agua_ids"></a>
 
-#### get\_qual\_agua\_ids
+
+---
+
+#### get_qual_agua_ids
 
 ```python
 @retry_on_lock
