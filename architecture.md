@@ -62,7 +62,6 @@ flowchart LR
     m_hidrocli_database_client["hidrocli.database.client"]
     m_hidrocli_database_diagnostics["hidrocli.database.diagnostics"]
     m_hidrocli_database_hidro["hidrocli.database.hidro"]
-    m_hidrocli_database_retry["hidrocli.database.retry"]
     m_hidrocli_jobs["hidrocli.jobs"]
     m_hidrocli_jobs_runner["hidrocli.jobs.runner"]
     m_hidrocli_models_client["hidrocli.models.client"]
@@ -89,12 +88,10 @@ flowchart LR
     hidrocli.database --> hidrocli.models.client
     hidrocli.database --> hidrocli.models.hidro
     hidrocli.database.client --> hidrocli.database
-    hidrocli.database.client --> hidrocli.database.retry
     hidrocli.database.client --> hidrocli.models.client
     hidrocli.database.diagnostics --> hidro_orm.runner
     hidrocli.database.diagnostics --> hidro_orm.schema
     hidrocli.database.hidro --> hidrocli.database
-    hidrocli.database.hidro --> hidrocli.database.retry
     hidrocli.database.hidro --> hidrocli.models.hidro
     hidrocli.jobs --> hidrocli.database
     hidrocli.jobs.runner --> hidrocli.config

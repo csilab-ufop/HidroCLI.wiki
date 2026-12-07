@@ -264,19 +264,6 @@ def shutdown_requested() -> bool
 
 Return True when a handled termination signal was received.
 
-<a id="jobs.runner.shutdown_exit_code"></a>
-
-
----
-
-#### shutdown_exit_code
-
-```python
-def shutdown_exit_code() -> int
-```
-
-Return a nonzero code only when the shutdown was incomplete.
-
 
 ---
 
@@ -625,15 +612,6 @@ instead.
 ``read_json`` overrides :attr:`CONFIG.READ_JSON` for this phase. Network
 runs use an adaptive in-flight limiter so the API is not bursted; cache-only
 phases keep their fixed thread count and skip the limiter.
-
-<a id="jobs.runner.HTTP_ERROR_BODY_LIMIT"></a>
-
-
----
-
-#### HTTP_ERROR_BODY_LIMIT
-
-Maximum response-body characters printed for an unhandled HTTP error.
 
 <a id="jobs.runner.handle_job_request"></a>
 
