@@ -106,8 +106,3 @@ Check: 100%|██████████████████████�
 Request: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| Jobs 891/891 [01:43/01:43, 4.23 job/s, Workers: 10/10, errors 0]
 Request status: [Pending: 0, Failed: 0, Invalid: 0, Completed: 503, Empty: 388]
 ```
-
-After some minutes, the user aquired all stage data of the stations within the area of interest, and now he can analyse and work it in whatever way is necessarie for the research. There is an [example](https://github.com/ctxmc/hidrodb/blob/main/examples/paraopeba.py) using plotfy as well:
-
-![Paraopepa Example](https://github.com/ctxmc/hidrodb/blob/main/examples/paraopeba.png?raw=true)
-

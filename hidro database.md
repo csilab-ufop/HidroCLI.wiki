@@ -133,13 +133,13 @@ and ``end`` may be ``None``.
 #### upsert_items
 
 ```python
-def upsert_items(job_name: str, items) -> int
+def upsert_items(job_name: str, items) -> None
 ```
 
 Insert or update ``items`` for the job's Hidro model.
 
-Existing rows are updated with ORM bulk mappings; new rows are inserted
-with a Core executemany. Returns the number of new rows inserted.
+Models whose unique constraint matches the upsert identity use SQLite
+``ON CONFLICT DO UPDATE``. Other models keep the select/update path.
 
 <a id="database.hidro.get_registro_ids"></a>
 

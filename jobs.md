@@ -629,8 +629,9 @@ def handle_job_request(job: HidroJob,
 
 Request one job, validate it and enqueue the result.
 
-Skips the write for unauthorized or transient request errors, leaving the
-job PENDING so a later run retries it.
+Unauthorized, rate-limited, and token-service errors leave the job PENDING
+for a later run. Data-request 5xx responses mark the job FAILED and
+increment its retry count.
 
 A cache-only phase passes ``allow_api_fallback=False``: a cache miss raises
 :class:`CacheMiss`, which leaves the job PENDING without counting an API
